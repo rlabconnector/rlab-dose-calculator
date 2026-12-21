@@ -9,11 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Siemreap&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
@@ -23,17 +19,11 @@
             line-height: 1.6;
         }
 
-        /* Apply Siemreap font when Khmer language is active */
-        html[lang="km"] body {
-            font-family: 'Siemreap', serif;
-        }
+        html[lang="km"] body { font-family: 'Siemreap', serif; }
 
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
+        .container { max-width: 600px; margin: 0 auto; }
 
-        /* ===== Top Bar with Logo & Social Icons ===== */
+        /* ===== Top Bar ===== */
         .top-bar {
             display: flex;
             justify-content: space-between;
@@ -46,294 +36,120 @@
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-        }
+        .logo { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
+        .logo-icon { font-size: 24px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2)); }
 
-        .logo-icon {
-            font-size: 24px;
-            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
+        .social-icons { display: flex; gap: 8px; }
 
         .social-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
+            width: 34px; height: 34px; border-radius: 50%;
             background: rgba(255, 255, 255, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: #ffffff;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; color: #ffffff;
             transition: all 0.2s;
-            backdrop-filter: blur(10px);
         }
 
-        .social-icon:hover,
-        .social-icon:active {
-            background: rgba(255, 255, 255, 0.35);
-            transform: scale(1.08);
-        }
+        .social-icon:hover, .social-icon:active { background: rgba(255, 255, 255, 0.35); transform: scale(1.08); }
+        .social-icon svg { width: 18px; height: 18px; fill: #ffffff; }
 
-        .social-icon svg {
-            width: 18px;
-            height: 18px;
-            fill: #ffffff;
-        }
+        /* ===== Header ===== */
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 8px; flex-wrap: wrap; }
 
-        /* ===== Header (tabs & language) ===== */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .tab-group {
+        .tab-group, .lang-toggle {
             display: flex;
             background: var(--tg-theme-secondary-bg-color, #f5f5f5);
-            border-radius: 8px;
-            padding: 4px;
-            gap: 4px;
-            flex: 1;
-            min-width: 200px;
+            border-radius: 8px; padding: 4px; gap: 4px;
         }
+        .tab-group { flex: 1; min-width: 200px; }
 
-        .tab-btn {
-            padding: 8px 14px;
-            border: none;
-            border-radius: 6px;
-            background: transparent;
-            color: var(--tg-theme-hint-color, #666666);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            flex: 1;
-            white-space: nowrap;
+        .tab-btn, .lang-btn {
+            padding: 8px 14px; border: none; border-radius: 6px;
+            background: transparent; color: var(--tg-theme-hint-color, #666666);
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            transition: all 0.2s; flex: 1; white-space: nowrap;
         }
+        .lang-btn { padding: 6px 12px; }
 
-        .tab-btn.active {
+        .tab-btn.active, .lang-btn.active {
             background: var(--tg-theme-button-color, #2481cc);
             color: var(--tg-theme-button-text-color, #ffffff);
         }
 
-        .lang-toggle {
-            display: flex;
-            background: var(--tg-theme-secondary-bg-color, #f5f5f5);
-            border-radius: 8px;
-            padding: 4px;
-            gap: 4px;
-        }
+        h1 { font-size: 24px; margin-bottom: 8px; }
+        .subtitle { font-size: 14px; color: var(--tg-theme-hint-color, #999999); margin-bottom: 24px; }
 
-        .lang-btn {
-            padding: 6px 12px;
-            border: none;
-            border-radius: 6px;
-            background: transparent;
-            color: var(--tg-theme-hint-color, #666666);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+        .label-hint { font-size: 12px; color: var(--tg-theme-hint-color, #999999); font-weight: normal; }
 
-        .lang-btn.active {
-            background: var(--tg-theme-button-color, #2481cc);
-            color: var(--tg-theme-button-text-color, #ffffff);
-        }
-
-        h1 {
-            font-size: 24px;
-            margin-bottom: 8px;
-            color: var(--tg-theme-text-color, #000000);
-        }
-
-        .subtitle {
-            font-size: 14px;
-            color: var(--tg-theme-hint-color, #999999);
-            margin-bottom: 24px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            font-size: 14px;
-            font-weight: 500;
-            margin-bottom: 6px;
-            color: var(--tg-theme-text-color, #000000);
-        }
-
-        .label-hint {
-            font-size: 12px;
-            color: var(--tg-theme-hint-color, #999999);
-            font-weight: normal;
-        }
-
-        input[type="number"],
-        select {
-            width: 100%;
-            padding: 12px;
+        input[type="number"], select {
+            width: 100%; padding: 12px;
             border: 1px solid var(--tg-theme-hint-color, #cccccc);
-            border-radius: 8px;
-            font-size: 16px;
+            border-radius: 8px; font-size: 16px;
             background: var(--tg-theme-secondary-bg-color, #f5f5f5);
             color: var(--tg-theme-text-color, #000000);
             font-family: inherit;
-            appearance: none;
-            -webkit-appearance: none;
-            -moz-appearance: none;
+            appearance: none; -webkit-appearance: none; -moz-appearance: none;
         }
 
         select {
             background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3e%3cpath fill='%23999' d='M6 8L0 0h12z'/%3e%3c/svg%3e");
-            background-repeat: no-repeat;
-            background-position: right 12px center;
-            padding-right: 36px;
-            cursor: pointer;
+            background-repeat: no-repeat; background-position: right 12px center;
+            padding-right: 36px; cursor: pointer;
         }
 
-        input[type="number"]:focus,
-        select:focus {
-            outline: none;
-            border-color: var(--tg-theme-link-color, #2481cc);
-        }
+        input[type="number"]:focus, select:focus { outline: none; border-color: var(--tg-theme-link-color, #2481cc); }
 
         .section {
             background: var(--tg-theme-secondary-bg-color, #f5f5f5);
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 20px;
-            transition: opacity 0.2s ease, max-height 0.3s ease, margin 0.3s ease, padding 0.3s ease;
-            overflow: hidden;
+            border-radius: 12px; padding: 16px; margin-bottom: 20px;
         }
+        .section.hidden { display: none; }
+        .section-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
 
-        .section.hidden {
-            display: none;
-        }
-
-        .section-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: var(--tg-theme-text-color, #000000);
-        }
-
-        .button-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 8px;
-        }
+        .button-group { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 
         .button {
-            width: 100%;
-            padding: 14px;
+            width: 100%; padding: 14px;
             background: var(--tg-theme-button-color, #2481cc);
             color: var(--tg-theme-button-text-color, #ffffff);
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
+            border: none; border-radius: 8px;
+            font-size: 16px; font-weight: 600; cursor: pointer;
             transition: opacity 0.2s, transform 0.1s;
         }
-
-        .button:active {
-            opacity: 0.8;
-            transform: scale(0.98);
-        }
+        .button:active { opacity: 0.8; transform: scale(0.98); }
 
         .button-secondary {
             background: transparent;
             color: var(--tg-theme-button-color, #2481cc);
             border: 2px solid var(--tg-theme-button-color, #2481cc);
         }
-
-        .button-secondary:active {
-            background: var(--tg-theme-secondary-bg-color, #f5f5f5);
-        }
+        .button-secondary:active { background: var(--tg-theme-secondary-bg-color, #f5f5f5); }
 
         .results {
             display: none;
             background: var(--tg-theme-secondary-bg-color, #f5f5f5);
-            border-radius: 12px;
-            padding: 16px;
-            margin-top: 20px;
+            border-radius: 12px; padding: 16px; margin-top: 20px;
         }
-
-        .results.show {
-            display: block;
-        }
+        .results.show { display: block; }
 
         .result-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--tg-theme-hint-color, #e0e0e0);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 0; border-bottom: 1px solid var(--tg-theme-hint-color, #e0e0e0);
             gap: 12px;
         }
+        .result-item:last-child { border-bottom: none; }
+        .result-label { font-size: 14px; color: var(--tg-theme-hint-color, #666666); flex: 1; }
+        .result-value { font-size: 18px; font-weight: 700; color: #dc3545; text-align: right; transition: all 0.3s ease; }
 
-        .result-item:last-child {
-            border-bottom: none;
-        }
-
-        .result-label {
-            font-size: 14px;
-            color: var(--tg-theme-hint-color, #666666);
-            flex: 1;
-        }
-
-        .result-value {
-            font-size: 18px;
-            font-weight: 700;
-            color: #dc3545;
-            text-align: right;
-            transition: all 0.3s ease;
-        }
-
-        .result-value.updating {
-            animation: pulse 0.5s ease;
-        }
-
+        .result-value.updating { animation: pulse 0.5s ease; }
         @keyframes pulse {
-            0% {
-                transform: scale(1);
-                opacity: 1;
-            }
-            30% {
-                transform: scale(1.15);
-                opacity: 0.6;
-                color: #2481cc;
-            }
-            100% {
-                transform: scale(1);
-                opacity: 1;
-                color: #dc3545;
-            }
+            0% { transform: scale(1); opacity: 1; }
+            30% { transform: scale(1.15); opacity: 0.6; color: #2481cc; }
+            100% { transform: scale(1); opacity: 1; color: #dc3545; }
         }
 
-        .results.flash {
-            animation: flashBg 0.6s ease;
-        }
-
+        .results.flash { animation: flashBg 0.6s ease; }
         @keyframes flashBg {
             0% { background: var(--tg-theme-secondary-bg-color, #f5f5f5); }
             30% { background: rgba(36, 129, 204, 0.1); }
@@ -341,34 +157,18 @@
         }
 
         .warning {
-            background: #fff3cd;
-            border: 1px solid #ffc107;
-            border-radius: 8px;
-            padding: 12px;
-            margin-top: 16px;
-            font-size: 13px;
-            color: #856404;
+            background: #fff3cd; border: 1px solid #ffc107;
+            border-radius: 8px; padding: 12px; margin-top: 16px;
+            font-size: 13px; color: #856404;
         }
-
-        .warning strong {
-            display: block;
-            margin-bottom: 4px;
-        }
+        .warning strong { display: block; margin-bottom: 4px; }
 
         .recalc-indicator {
-            display: none;
-            font-size: 12px;
+            display: none; font-size: 12px;
             color: var(--tg-theme-link-color, #2481cc);
-            text-align: center;
-            margin-top: 8px;
-            font-weight: 500;
+            text-align: center; margin-top: 8px; font-weight: 500;
         }
-
-        .recalc-indicator.show {
-            display: block;
-            animation: fadeInOut 1.5s ease;
-        }
-
+        .recalc-indicator.show { display: block; animation: fadeInOut 1.5s ease; }
         @keyframes fadeInOut {
             0% { opacity: 0; transform: translateY(-5px); }
             20% { opacity: 1; transform: translateY(0); }
@@ -378,69 +178,40 @@
 
         /* ===== Footer ===== */
         .footer {
-            margin-top: 32px;
-            padding: 20px 16px;
+            margin-top: 32px; padding: 20px 16px;
             text-align: center;
             border-top: 1px solid var(--tg-theme-hint-color, #e0e0e0);
-            font-size: 12px;
-            color: var(--tg-theme-hint-color, #999999);
+            font-size: 12px; color: var(--tg-theme-hint-color, #999999);
             line-height: 1.5;
         }
-
-        .footer-credit {
-            font-weight: 500;
-            color: var(--tg-theme-text-color, #666666);
-        }
-
-        .footer-powered {
-            margin-top: 4px;
-            font-size: 11px;
-            opacity: 0.8;
-        }
-
-        .footer-heart {
-            color: #dc3545;
-            display: inline-block;
-            animation: heartbeat 1.5s ease infinite;
-        }
-
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); }
-        }
+        .footer-credit { font-weight: 500; color: var(--tg-theme-text-color, #666666); }
+        .footer-powered { margin-top: 4px; font-size: 11px; opacity: 0.8; }
+        .footer-heart { color: #dc3545; display: inline-block; animation: heartbeat 1.5s ease infinite; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- ===== Top Bar with Logo & Social Icons ===== -->
+        <!-- Top Bar -->
         <div class="top-bar">
             <div class="logo">
                 <span class="logo-icon">💊</span>
                 <span data-i18n="logoText">Dosing Calculator</span>
             </div>
             <div class="social-icons">
-                <!-- Telegram -->
                 <a href="https://t.me/" target="_blank" rel="noopener" class="social-icon" title="Telegram" aria-label="Telegram">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                    </svg>
+                    <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                 </a>
-                <!-- TikTok -->
                 <a href="https://tiktok.com/" target="_blank" rel="noopener" class="social-icon" title="TikTok" aria-label="TikTok">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
-                    </svg>
+                    <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
                 </a>
-                <!-- Facebook -->
                 <a href="https://facebook.com/" target="_blank" rel="noopener" class="social-icon" title="Facebook" aria-label="Facebook">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                    </svg>
+                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                 </a>
             </div>
         </div>
 
-        <!-- ===== Header (tabs & language) ===== -->
+        <!-- Header -->
         <div class="header">
             <div class="tab-group">
                 <button class="tab-btn active" data-type="powder" onclick="setMedType('powder')" data-i18n="tabPowder">Powder</button>
@@ -455,10 +226,9 @@
         <h1 data-i18n="title">💊 ម៉ាស៊ីនគណនាកំណត់កម្រិតថ្នាំ</h1>
         <p class="subtitle" data-i18n="subtitle">គណនាកម្រិតថ្នាំសម្រាប់ហ្វូងមាន់របស់អ្នក</p>
 
-        <!-- Flock Information section - hidden in liquid mode -->
+        <!-- Flock Info -->
         <div class="section" id="flockSection">
             <div class="section-title" data-i18n="flockInfo">🐔 ព័ត៌មានហ្វូងមាន់</div>
-            
             <div class="form-group">
                 <label>
                     <span data-i18n="birdCount">ចំនួនមាន់រស់</span>
@@ -466,7 +236,6 @@
                 </label>
                 <input type="number" id="birdCount" data-placeholder-i18n="birdCountPh" placeholder="ឧ. ១០០០" min="1" step="1">
             </div>
-
             <div class="form-group">
                 <label>
                     <span data-i18n="bodyWeight">ទម្ងន់ខ្លួនមធ្យម</span>
@@ -476,9 +245,9 @@
             </div>
         </div>
 
+        <!-- Medication Details -->
         <div class="section">
             <div class="section-title" data-i18n="medDetails">💉 ព័ត៌មានលម្អិតអំពីថ្នាំ</div>
-            
             <div class="form-group">
                 <label>
                     <span data-i18n="doseRate">កម្រិតថ្នាំដែលបានចេញវេជ្ជបញ្ជា</span>
@@ -486,7 +255,6 @@
                 </label>
                 <input type="number" id="doseRate" data-placeholder-i18n="doseRatePh" placeholder="ឧ. ១០" min="0.01" step="0.01">
             </div>
-
             <div class="form-group">
                 <label>
                     <span data-i18n="productStrength">កម្លាំងផលិតផល</span>
@@ -496,9 +264,9 @@
             </div>
         </div>
 
+        <!-- Farm Parameters -->
         <div class="section">
             <div class="section-title" data-i18n="farmParams">📊 ប៉ារ៉ាម៉ែត្រកសិដ្ឋាន</div>
-            
             <div class="form-group">
                 <label>
                     <span data-i18n="feedIntake">ការបរិភោគចំណីប្រចាំថ្ងៃ</span>
@@ -506,17 +274,13 @@
                 </label>
                 <input type="number" id="feedIntake" data-placeholder-i18n="feedIntakePh" placeholder="ឧ. ១២០" min="0.1" step="0.1">
             </div>
-
             <div class="form-group">
                 <label>
                     <span data-i18n="lightHours">ម៉ោងបើកភ្លើង</span>
                     <span class="label-hint" data-i18n="lightHoursHint">(ម៉ោងក្នុងមួយថ្ងៃ)</span>
                 </label>
-                <select id="lightHours">
-                    <!-- Options will be generated by JS with 17 as default -->
-                </select>
+                <select id="lightHours"></select>
             </div>
-
             <div class="form-group">
                 <label>
                     <span data-i18n="mixerPercent">ភាគរយម៉ាស៊ីនលាយ</span>
@@ -539,15 +303,268 @@
 
         <div class="recalc-indicator" id="recalcIndicator" data-i18n="recalculated">✓ បានគណនាឡើងវិញ</div>
 
+        <!-- Results -->
         <div class="results" id="results">
             <div class="section-title" data-i18n="resultsTitle">📋 លទ្ធផល</div>
-            
             <div class="result-item">
                 <span class="result-label" id="productAmountLabel" data-i18n="productAmountPowder">បរិមាណផលិតផលដែលត្រូវការ</span>
                 <span class="result-value" id="productAmount">-</span>
             </div>
-
             <div class="result-item">
                 <span class="result-label" id="solutionWaterLabel" data-i18n="solutionWater">បរិមាណទឹកសូលុយស្យុង (៤ ម៉ោង)</span>
                 <span class="result-value" id="solutionWater">-</span>
             </div>
+            <div class="result-item">
+                <span class="result-label" id="concentrationLabel" data-i18n="concentrationPowder">កំហាប់ក្នុងទឹក</span>
+                <span class="result-value" id="concentration">-</span>
+            </div>
+            <div class="warning">
+                <strong data-i18n="warningTitle">⚠️ ការរំលឹកសំខាន់ៗ:</strong>
+                <span id="warningText" data-i18n="warningTextPowder">• សូមអនុវត្តតាមវេជ្ជបញ្ជារបស់សត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផលសម្រាប់ការណែនាំលម្អិត<br>• គោរពតាមរយៈពេលផ្អាកថ្នាំមុនសម្លាប់<br>• ប្រើចំនួនមាន់រស់ និងទម្ងន់បច្ចុប្បន្នដើម្បីភាពត្រឹមត្រូវ<br>• ម្សៅត្រូវបានវាស់ជា mg (ឬ g សម្រាប់បរិមាណធំ)<br>• បរិមាណទឹកសូលុយស្យុងត្រូវបានគណនាសម្រាប់ ៤ ម៉ោង</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-credit">
+                Created by <strong>Roat Ag</strong> <span class="footer-heart">❤</span> @2026
+            </div>
+            <div class="footer-powered">Powered by Qwen AI</div>
+        </footer>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+
+        const DEFAULT_LIGHT_HOURS = 17;
+        const DEFAULT_MIXER_PERCENT = 2;
+
+        function initLightHoursSelect() {
+            const sel = document.getElementById('lightHours');
+            sel.innerHTML = '';
+            for (let i = 1; i <= 24; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = i + (i === 1 ? ' hour' : ' hours');
+                if (i === DEFAULT_LIGHT_HOURS) opt.selected = true;
+                sel.appendChild(opt);
+            }
+        }
+
+        const translations = {
+            en: {
+                logoText: "Dosing Calculator",
+                tabPowder: "Powder", tabLiquid: "Liquid",
+                title: "💊 Dosing Calculator",
+                subtitle: "Calculate medication doses for your flock",
+                flockInfo: "🐔 Flock Information",
+                birdCount: "Live Bird Count", birdCountHint: "(number of birds)", birdCountPh: "e.g., 1000",
+                bodyWeight: "Average Body Weight", bodyWeightHint: "(kg per bird)", bodyWeightPh: "e.g., 2.5",
+                medDetails: "💉 Medication Details",
+                doseRate: "Prescribed Dose Rate",
+                doseRateHintPowder: "(mg per kg body weight)",
+                doseRateHintLiquid: "(mL per litre of water)",
+                doseRatePhPowder: "e.g., 10", doseRatePhLiquid: "e.g., 2",
+                productStrength: "Product Strength",
+                strengthHintPowder: "(% active ingredient)",
+                strengthHintLiquid: "(% w/v = g per 100 mL)",
+                productStrengthPh: "e.g., 10",
+                farmParams: "📊 Farm Parameters",
+                feedIntake: "Daily Feed Intake", feedIntakeHint: "(kg for the whole flock)", feedIntakePh: "e.g., 120",
+                lightHours: "Light On Hours", lightHoursHint: "(hours per day)",
+                mixerPercent: "Mixer Percentage",
+                mixerPercentHint: "(% of water used for medication over 4 hours)",
+                calcBtn: "Calculate Dose", clearBtn: "Clear", recalculated: "✓ Recalculated",
+                resultsTitle: "📋 Results",
+                productAmountPowder: "Product Amount Needed",
+                productAmountLiquid: "Product Volume Needed",
+                solutionWater: "Solution Water Volume (4 hours)",
+                concentrationPowder: "Concentration in Water",
+                concentrationLiquid: "Concentration in Water",
+                warningTitle: "⚠️ Important Reminders:",
+                warningTextPowder: "• Always follow your veterinarian's prescription<br>• Check product label for specific instructions<br>• Observe withdrawal periods before slaughter<br>• Use current live bird count and weight for accuracy<br>• Powder is measured in mg (or g for large amounts)<br>• Solution water volume is calculated for 4 hours",
+                warningTextLiquid: "• Always follow your veterinarian's prescription<br>• Check product label for specific instructions<br>• Observe withdrawal periods before slaughter<br>• Liquid dose is measured in mL per litre of water<br>• % strength is w/v (g per 100 mL)<br>• Solution water volume is calculated for 4 hours",
+                alertFill: "Please fill in all fields",
+                alertPositive: "All values must be greater than 0"
+            },
+            km: {
+                logoText: "ម៉ាស៊ីនគណនាកម្រិតថ្នាំ",
+                tabPowder: "ម្សៅ", tabLiquid: "ទឹក",
+                title: "💊 ម៉ាស៊ីនគណនាកំណត់កម្រិតថ្នាំ",
+                subtitle: "គណនាកម្រិតថ្នាំសម្រាប់ហ្វូងមាន់របស់អ្នក",
+                flockInfo: "🐔 ព័ត៌មានហ្វូងមាន់",
+                birdCount: "ចំនួនមាន់រស់", birdCountHint: "(ចំនួនមាន់)", birdCountPh: "ឧ. ១០០០",
+                bodyWeight: "ទម្ងន់ខ្លួនមធ្យម", bodyWeightHint: "(គីឡូក្រាមក្នុងមួយក្បាល)", bodyWeightPh: "ឧ. ២.៥",
+                medDetails: "💉 ព័ត៌មានលម្អិតអំពីថ្នាំ",
+                doseRate: "កម្រិតថ្នាំដែលបានចេញវេជ្ជបញ្ជា",
+                doseRateHintPowder: "(មីលីក្រាមក្នុងមួយគីឡូក្រាមទម្ងន់ខ្លួន)",
+                doseRateHintLiquid: "(មីលីលីត្រក្នុងមួយលីត្រទឹក)",
+                doseRatePhPowder: "ឧ. ១០", doseRatePhLiquid: "ឧ. ២",
+                productStrength: "កម្លាំងផលិតផល",
+                strengthHintPowder: "(% សារធាតុសកម្ម)",
+                strengthHintLiquid: "(% w/v = ក្រាមក្នុង ១០០ មីលីលីត្រ)",
+                productStrengthPh: "ឧ. ១០",
+                farmParams: "📊 ប៉ារ៉ាម៉ែត្រកសិដ្ឋាន",
+                feedIntake: "ការបរិភោគចំណីប្រចាំថ្ងៃ", feedIntakeHint: "(គីឡូក្រាមសម្រាប់ហ្វូងទាំងមូល)", feedIntakePh: "ឧ. ១២០",
+                lightHours: "ម៉ោងបើកភ្លើង", lightHoursHint: "(ម៉ោងក្នុងមួយថ្ងៃ)",
+                mixerPercent: "ភាគរយម៉ាស៊ីនលាយ",
+                mixerPercentHint: "(% នៃទឹកប្រើសម្រាប់លាយថ្នាំក្នុងរយៈពេល ៤ ម៉ោង)",
+                calcBtn: "គណនាកម្រិតថ្នាំ", clearBtn: "សម្អាត", recalculated: "✓ បានគណនាឡើងវិញ",
+                resultsTitle: "📋 លទ្ធផល",
+                productAmountPowder: "បរិមាណផលិតផលដែលត្រូវការ",
+                productAmountLiquid: "បរិមាណទឹកថ្នាំដែលត្រូវការ",
+                solutionWater: "បរិមាណទឹកសូលុយស្យុង (៤ ម៉ោង)",
+                concentrationPowder: "កំហាប់ក្នុងទឹក",
+                concentrationLiquid: "កំហាប់ក្នុងទឹក",
+                warningTitle: "⚠️ ការរំលឹកសំខាន់ៗ:",
+                warningTextPowder: "• សូមអនុវត្តតាមវេជ្ជបញ្ជារបស់សត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផលសម្រាប់ការណែនាំលម្អិត<br>• គោរពតាមរយៈពេលផ្អាកថ្នាំមុនសម្លាប់<br>• ប្រើចំនួនមាន់រស់ និងទម្ងន់បច្ចុប្បន្នដើម្បីភាពត្រឹមត្រូវ<br>• ម្សៅត្រូវបានវាស់ជា mg (ឬ g សម្រាប់បរិមាណធំ)<br>• បរិមាណទឹកសូលុយស្យុងត្រូវបានគណនាសម្រាប់ ៤ ម៉ោង",
+                warningTextLiquid: "• សូមអនុវត្តតាមវេជ្ជបញ្ជារបស់សត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផលសម្រាប់ការណែនាំលម្អិត<br>• គោរពតាមរយៈពេលផ្អាកថ្នាំមុនសម្លាប់<br>• កម្រិតទឹកត្រូវបានវាស់ជា mL ក្នុងមួយលីត្រទឹក<br>• % កម្លាំងគឺ w/v (ក្រាមក្នុង ១០០ មីលីលីត្រ)<br>• បរិមាណទឹកសូលុយស្យុងត្រូវបានគណនាសម្រាប់ ៤ ម៉ោង",
+                alertFill: "សូមបំពេញគ្រប់ប្រអប់ទាំងអស់",
+                alertPositive: "តម្លៃទាំងអស់ត្រូវតែធំជាង ០"
+            }
+        };
+
+        let currentLang = localStorage.getItem('lang') || 'km';
+        let currentMedType = localStorage.getItem('medType') || 'powder';
+
+        function setMedType(type) {
+            if (type !== currentMedType) resetAllInputs();
+            currentMedType = type;
+            localStorage.setItem('medType', type);
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.type === type));
+            document.getElementById('flockSection').classList.toggle('hidden', type === 'liquid');
+            updateDynamicLabels();
+        }
+
+        function resetAllInputs() {
+            ['birdCount','bodyWeight','doseRate','productStrength','feedIntake'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('lightHours').value = DEFAULT_LIGHT_HOURS;
+            document.getElementById('mixerPercent').value = DEFAULT_MIXER_PERCENT;
+            ['productAmount','solutionWater','concentration'].forEach(id => document.getElementById(id).textContent = '-');
+            document.getElementById('results').classList.remove('show');
+            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+        }
+
+        function updateDynamicLabels() {
+            const t = translations[currentLang];
+            const doseHint = document.getElementById('doseRateHint');
+            doseHint.textContent = currentMedType === 'liquid' ? t.doseRateHintLiquid : t.doseRateHintPowder;
+            doseHint.setAttribute('data-i18n', currentMedType === 'liquid' ? 'doseRateHintLiquid' : 'doseRateHintPowder');
+
+            const doseInput = document.getElementById('doseRate');
+            doseInput.placeholder = currentMedType === 'liquid' ? t.doseRatePhLiquid : t.doseRatePhPowder;
+
+            const sHint = document.getElementById('strengthHint');
+            sHint.textContent = currentMedType === 'liquid' ? t.strengthHintLiquid : t.strengthHintPowder;
+            sHint.setAttribute('data-i18n', currentMedType === 'liquid' ? 'strengthHintLiquid' : 'strengthHintPowder');
+
+            document.getElementById('productAmountLabel').textContent = currentMedType === 'liquid' ? t.productAmountLiquid : t.productAmountPowder;
+            document.getElementById('concentrationLabel').textContent = currentMedType === 'liquid' ? t.concentrationLiquid : t.concentrationPowder;
+            document.getElementById('warningText').innerHTML = currentMedType === 'liquid' ? t.warningTextLiquid : t.warningTextPowder;
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (['doseRateHintPowder','doseRateHintLiquid','doseRatePhPowder','doseRatePhLiquid','strengthHintPowder','strengthHintLiquid','productAmountPowder','productAmountLiquid','concentrationPowder','concentrationLiquid','warningTextPowder','warningTextLiquid'].includes(key)) return;
+                if (translations[lang][key]) el.innerHTML = translations[lang][key];
+            });
+            document.querySelectorAll('[data-placeholder-i18n]').forEach(el => {
+                const key = el.getAttribute('data-placeholder-i18n');
+                if (['doseRatePhPowder','doseRatePhLiquid'].includes(key)) return;
+                if (translations[lang][key]) el.placeholder = translations[lang][key];
+            });
+            document.documentElement.lang = lang === 'km' ? 'km' : 'en';
+            updateDynamicLabels();
+        }
+
+        function t(key) { return translations[currentLang][key] || translations['en'][key]; }
+
+        function clearForm() {
+            resetAllInputs();
+            if (currentMedType === 'liquid') document.getElementById('doseRate').focus();
+            else document.getElementById('birdCount').focus();
+        }
+
+        function calculate() {
+            const dose = parseFloat(document.getElementById('doseRate').value);
+            const strength = parseFloat(document.getElementById('productStrength').value);
+            const feedIntake = parseFloat(document.getElementById('feedIntake').value);
+            const lightHours = parseFloat(document.getElementById('lightHours').value);
+            const mixerPercent = parseFloat(document.getElementById('mixerPercent').value);
+            let birds, bw;
+            if (currentMedType === 'powder') {
+                birds = parseFloat(document.getElementById('birdCount').value);
+                bw = parseFloat(document.getElementById('bodyWeight').value);
+            }
+
+            if (currentMedType === 'powder') {
+                if (!birds || !bw || !dose || !strength || !feedIntake || !lightHours || !mixerPercent) { alert(t('alertFill')); return; }
+                if (birds <= 0 || bw <= 0 || dose <= 0 || strength <= 0 || feedIntake <= 0 || lightHours <= 0 || mixerPercent <= 0) { alert(t('alertPositive')); return; }
+            } else {
+                if (!dose || !strength || !feedIntake || !lightHours || !mixerPercent) { alert(t('alertFill')); return; }
+                if (dose <= 0 || strength <= 0 || feedIntake <= 0 || lightHours <= 0 || mixerPercent <= 0) { alert(t('alertPositive')); return; }
+            }
+
+            const waterDay = feedIntake * 2;
+            const waterHour = waterDay / lightHours;
+            const solutionWater = waterHour * 4 * (mixerPercent / 100);
+
+            let productAmount, productUnit, concentration;
+
+            if (currentMedType === 'powder') {
+                const totalDose = birds * bw * dose;
+                productAmount = totalDose / (strength / 100);
+                if (productAmount >= 1000) { productAmount /= 1000; productUnit = 'g'; } else { productUnit = 'mg'; }
+                concentration = totalDose / solutionWater;
+                document.getElementById('productAmount').textContent = formatNumber(productAmount) + ' ' + productUnit;
+                document.getElementById('solutionWater').textContent = formatNumber(solutionWater) + ' L';
+                document.getElementById('concentration').textContent = formatNumber(concentration) + ' mg/L';
+            } else {
+                const dailyWater = feedIntake * 2;
+                productAmount = dailyWater * dose;
+                concentration = dose;
+                document.getElementById('productAmount').textContent = formatNumber(productAmount) + ' mL';
+                document.getElementById('solutionWater').textContent = formatNumber(solutionWater) + ' L';
+                document.getElementById('concentration').textContent = formatNumber(concentration) + ' mL/L';
+            }
+
+            const resultsEl = document.getElementById('results');
+            resultsEl.classList.add('show');
+            resultsEl.querySelectorAll('.result-value').forEach(el => {
+                el.classList.remove('updating');
+                void el.offsetWidth;
+                el.classList.add('updating');
+            });
+            resultsEl.classList.remove('flash');
+            void resultsEl.offsetWidth;
+            resultsEl.classList.add('flash');
+
+            const indicator = document.getElementById('recalcIndicator');
+            indicator.classList.remove('show');
+            void indicator.offsetWidth;
+            indicator.classList.add('show');
+
+            setTimeout(() => resultsEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+            if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+        }
+
+        function formatNumber(num) {
+            if (num >= 1000) return num.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            return num.toFixed(2);
+        }
+
+        document.querySelectorAll('input, select').forEach(input => {
+            input.addEventListener('keypress', e => { if (e.key === 'Enter') calculate(); });
+        });
+
+        initLightHoursSelect();
+        setLanguage(currentLang);
+        setMedType(currentMedType);
+    </script>
+</body>
+</html>
