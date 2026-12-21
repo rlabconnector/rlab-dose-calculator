@@ -1,4 +1,19 @@
-<!DOCTYPE html>
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+
+                
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
 <html lang="km">
 <head>
     <meta charset="UTF-8">
@@ -49,11 +64,6 @@
             display: block;
         }
 
-        .ad-banner .ad-placeholder {
-            position: absolute;
-            pointer-events: none;
-        }
-
         /* ===== Top Bar ===== */
         .top-bar {
             display: flex;
@@ -83,7 +93,6 @@
         .social-icon:hover, .social-icon:active { background: rgba(255, 255, 255, 0.35); transform: scale(1.08); }
         .social-icon svg { width: 18px; height: 18px; fill: #ffffff; }
 
-        /* ===== Header ===== */
         .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 8px; flex-wrap: wrap; }
 
         .tab-group, .lang-toggle {
@@ -223,7 +232,6 @@
             100% { opacity: 0; transform: translateY(-5px); }
         }
 
-        /* ===== Footer ===== */
         .footer {
             margin-top: 32px; padding: 20px 16px;
             text-align: center;
@@ -239,11 +247,9 @@
 </head>
 <body>
     <div class="container">
-        <!-- ===== Ad Banner ===== -->
+        <!-- Ad Banner -->
         <div class="ad-banner">
-            <!-- Replace the src below with your actual ad image URL, or replace the whole div with your AdSense/Telegram Ad code -->
-            <!-- <img src="your-ad-image.jpg" alt="Advertisement"> -->
-            <span class="ad-placeholder">Advertisement Space (120px height)</span>
+            <span>Advertisement Space (120px height)</span>
         </div>
 
         <!-- Top Bar -->
@@ -527,8 +533,9 @@
             return currentMedType === 'powder' && currentProductType === 'medicine';
         }
 
+        // Strength field only shown for Powder + Medicine
         function shouldShowStrengthField() {
-            return currentMedType === 'powder';
+            return currentMedType === 'powder' && currentProductType === 'medicine';
         }
 
         function setMedType(type) {
@@ -686,13 +693,17 @@
                 strength = parseFloat(document.getElementById('productStrength').value);
             }
 
+            // Validate based on visible fields
             if (shouldShowFlockSection()) {
+                // Powder + Medicine (strength + flock required)
                 if (!birds || !bw || !dose || !strength || !feedIntake || !lightHours || !mixerPercent) { alert(t('alertFill')); return; }
                 if (birds <= 0 || bw <= 0 || dose <= 0 || strength <= 0 || feedIntake <= 0 || lightHours <= 0 || mixerPercent <= 0) { alert(t('alertPositive')); return; }
-            } else if (shouldShowStrengthField()) {
-                if (!dose || !strength || !feedIntake || !lightHours || !mixerPercent) { alert(t('alertFill')); return; }
-                if (dose <= 0 || strength <= 0 || feedIntake <= 0 || lightHours <= 0 || mixerPercent <= 0) { alert(t('alertPositive')); return; }
+            } else if (currentMedType === 'powder' && currentProductType === 'vitamin') {
+                // Powder + Vitamin (no strength, no flock)
+                if (!dose || !feedIntake || !lightHours || !mixerPercent) { alert(t('alertFill')); return; }
+                if (dose <= 0 || feedIntake <= 0 || lightHours <= 0 || mixerPercent <= 0) { alert(t('alertPositive')); return; }
             } else {
+                // Liquid modes (no strength, no flock)
                 if (!dose || !feedIntake || !lightHours || !mixerPercent) { alert(t('alertFill')); return; }
                 if (dose <= 0 || feedIntake <= 0 || lightHours <= 0 || mixerPercent <= 0) { alert(t('alertPositive')); return; }
             }
@@ -703,6 +714,7 @@
             let productAmount, productUnit, concentration, solutionWater, totalDose;
 
             if (currentMedType === 'powder' && currentProductType === 'medicine') {
+                // POWDER + MEDICINE
                 totalDose = birds * bw * dose;
                 productAmount = totalDose / (strength / 100);
                 if (productAmount >= 1000) { productAmount /= 1000; productUnit = 'g'; } else { productUnit = 'mg'; }
@@ -714,8 +726,10 @@
                 document.getElementById('concentration').textContent = formatNumber(concentration) + ' mg/L';
 
             } else if (currentMedType === 'powder' && currentProductType === 'vitamin') {
+                // POWDER + VITAMIN (no strength needed)
                 totalDose = waterHour * 4 * dose;
-                productAmount = totalDose / (strength / 100);
+                // Product amount equals total dose directly (no strength conversion)
+                productAmount = totalDose;
                 if (productAmount >= 1000) { productAmount /= 1000; productUnit = 'g'; } else { productUnit = 'mg'; }
                 solutionWater = waterHour * (mixerPercent / 100) * 4;
                 concentration = totalDose / solutionWater;
@@ -725,6 +739,7 @@
                 document.getElementById('concentration').textContent = formatNumber(concentration) + ' mg/L';
 
             } else if (currentMedType === 'liquid' && currentProductType === 'medicine') {
+                // LIQUID + MEDICINE
                 const dailyWaterConsumption = feedIntake * 2;
                 productAmount = dailyWaterConsumption * dose;
                 solutionWater = waterHour * (mixerPercent / 100) * 4;
@@ -735,6 +750,7 @@
                 document.getElementById('concentration').textContent = formatNumber(concentration) + ' mL/L';
 
             } else {
+                // LIQUID + VITAMIN
                 totalDose = waterHour * 4 * dose;
                 productAmount = totalDose;
                 if (productAmount >= 1000) { productAmount /= 1000; productUnit = 'L'; } else { productUnit = 'mL'; }
@@ -790,3 +806,17 @@
     </script>
 </body>
 </html>
+
+
+              <script>
+                              function shouldShowStrengthField() {
+    return currentMedType === 'powder' && currentProductType === 'medicine';
+}
+
+productAmount = totalDose;  // No division by strength
+
+
+              </script>
+                        </body>
+                        </html>
+                    
