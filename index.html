@@ -79,6 +79,21 @@
         .subtitle { font-size: 14px; color: var(--tg-theme-hint-color, #999999); margin-bottom: 24px; }
 
         .form-group { margin-bottom: 20px; }
+
+        .form-group.hidden {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            margin-bottom: 0;
+            transition: max-height 0.3s ease, opacity 0.25s ease, margin 0.3s ease;
+        }
+
+        .form-group:not(.hidden) {
+            max-height: 200px;
+            opacity: 1;
+            transition: max-height 0.3s ease, opacity 0.25s ease 0.05s, margin 0.3s ease;
+        }
+
         label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
         .label-hint { font-size: 12px; color: var(--tg-theme-hint-color, #999999); font-weight: normal; }
 
@@ -90,6 +105,7 @@
             color: var(--tg-theme-text-color, #000000);
             font-family: inherit;
             appearance: none; -webkit-appearance: none; -moz-appearance: none;
+            transition: border-color 0.2s;
         }
 
         select {
@@ -199,13 +215,13 @@
                 <span data-i18n="logoText">Dosing Calculator</span>
             </div>
             <div class="social-icons">
-                <a href="https://t.me/" target="_blank" rel="noopener" class="social-icon" title="Telegram" aria-label="Telegram">
+                <a href="https://t.me/rlabconnector" target="_blank" rel="noopener" class="social-icon" title="Telegram" aria-label="Telegram">
                     <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                 </a>
-                <a href="https://tiktok.com/" target="_blank" rel="noopener" class="social-icon" title="TikTok" aria-label="TikTok">
+                <a href="https://tiktok.com/@roat.ag" target="_blank" rel="noopener" class="social-icon" title="TikTok" aria-label="TikTok">
                     <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
                 </a>
-                <a href="https://facebook.com/" target="_blank" rel="noopener" class="social-icon" title="Facebook" aria-label="Facebook">
+                <a href="https://facebook.com/roat.ag.official" target="_blank" rel="noopener" class="social-icon" title="Facebook" aria-label="Facebook">
                     <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                 </a>
             </div>
@@ -226,6 +242,37 @@
         <h1 data-i18n="title">💊 ម៉ាស៊ីនគណនាកំណត់កម្រិតថ្នាំ</h1>
         <p class="subtitle" data-i18n="subtitle">គណនាកម្រិតថ្នាំសម្រាប់ហ្វូងមាន់របស់អ្នក</p>
 
+        <!-- Medication Details -->
+        <div class="section">
+            <div class="section-title" data-i18n="medDetails">💉 ព័ត៌មានលម្អិតអំពីថ្នាំ</div>
+
+            <div class="form-group">
+                <label>
+                    <span data-i18n="productType">ប្រភេទ</span>
+                    <span class="label-hint" data-i18n="productTypeHint">(ជ្រើសរើសថ្នាំ ឬវីតាមីន)</span>
+                </label>
+                <select id="productType">
+                    <option value="medicine" selected data-i18n="typeMedicine">ថ្នាំ</option>
+                    <option value="vitamin" data-i18n="typeVitamin">វីតាមីន</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <span data-i18n="doseRate">កម្រិតថ្នាំដែលបានចេញវេជ្ជបញ្ជា</span>
+                    <span class="label-hint" id="doseRateHint" data-i18n="doseRateHintPowderMedicine">(មីលីក្រាមក្នុងមួយគីឡូក្រាមទម្ងន់ខ្លួន)</span>
+                </label>
+                <input type="number" id="doseRate" data-placeholder-i18n="doseRatePh" placeholder="ឧ. ១០" min="0.01" step="0.01">
+            </div>
+            <div class="form-group" id="strengthGroup">
+                <label>
+                    <span data-i18n="productStrength">កម្លាំងផលិតផល</span>
+                    <span class="label-hint" id="strengthHint" data-i18n="strengthHintPowder">(% សារធាតុសកម្ម)</span>
+                </label>
+                <input type="number" id="productStrength" data-placeholder-i18n="productStrengthPh" placeholder="ឧ. ១០" min="0.1" step="0.1">
+            </div>
+        </div>
+
         <!-- Flock Info -->
         <div class="section" id="flockSection">
             <div class="section-title" data-i18n="flockInfo">🐔 ព័ត៌មានហ្វូងមាន់</div>
@@ -242,25 +289,6 @@
                     <span class="label-hint" data-i18n="bodyWeightHint">(គីឡូក្រាមក្នុងមួយក្បាល)</span>
                 </label>
                 <input type="number" id="bodyWeight" data-placeholder-i18n="bodyWeightPh" placeholder="ឧ. ២.៥" min="0.1" step="0.1">
-            </div>
-        </div>
-
-        <!-- Medication Details -->
-        <div class="section">
-            <div class="section-title" data-i18n="medDetails">💉 ព័ត៌មានលម្អិតអំពីថ្នាំ</div>
-            <div class="form-group">
-                <label>
-                    <span data-i18n="doseRate">កម្រិតថ្នាំដែលបានចេញវេជ្ជបញ្ជា</span>
-                    <span class="label-hint" id="doseRateHint" data-i18n="doseRateHintPowder">(មីលីក្រាមក្នុងមួយគីឡូក្រាមទម្ងន់ខ្លួន)</span>
-                </label>
-                <input type="number" id="doseRate" data-placeholder-i18n="doseRatePh" placeholder="ឧ. ១០" min="0.01" step="0.01">
-            </div>
-            <div class="form-group">
-                <label>
-                    <span data-i18n="productStrength">កម្លាំងផលិតផល</span>
-                    <span class="label-hint" id="strengthHint" data-i18n="strengthHintPowder">(% សារធាតុសកម្ម)</span>
-                </label>
-                <input type="number" id="productStrength" data-placeholder-i18n="productStrengthPh" placeholder="ឧ. ១០" min="0.1" step="0.1">
             </div>
         </div>
 
@@ -320,7 +348,7 @@
             </div>
             <div class="warning">
                 <strong data-i18n="warningTitle">⚠️ ការរំលឹកសំខាន់ៗ:</strong>
-                <span id="warningText" data-i18n="warningTextPowder">• សូមអនុវត្តតាមវេជ្ជបញ្ជារបស់សត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផលសម្រាប់ការណែនាំលម្អិត<br>• គោរពតាមរយៈពេលផ្អាកថ្នាំមុនសម្លាប់<br>• ប្រើចំនួនមាន់រស់ និងទម្ងន់បច្ចុប្បន្នដើម្បីភាពត្រឹមត្រូវ<br>• ម្សៅត្រូវបានវាស់ជា mg (ឬ g សម្រាប់បរិមាណធំ)<br>• បរិមាណទឹកសូលុយស្យុងត្រូវបានគណនាសម្រាប់ ៤ ម៉ោង</span>
+                <span id="warningText" data-i18n="warningTextPowderMedicine">• សូមអនុវត្តតាមវេជ្ជបញ្ជារបស់សត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផលសម្រាប់ការណែនាំលម្អិត<br>• គោរពតាមរយៈពេលផ្អាកថ្នាំមុនសម្លាប់<br>• ប្រើចំនួនមាន់រស់ និងទម្ងន់បច្ចុប្បន្នដើម្បីភាពត្រឹមត្រូវ<br>• ម្សៅថ្នាំត្រូវបានវាស់ជា mg (ឬ g សម្រាប់បរិមាណធំ)<br>• បរិមាណទឹកសូលុយស្យុងត្រូវបានគណនាសម្រាប់ ៤ ម៉ោង</span>
             </div>
         </div>
 
@@ -362,13 +390,21 @@
                 birdCount: "Live Bird Count", birdCountHint: "(number of birds)", birdCountPh: "e.g., 1000",
                 bodyWeight: "Average Body Weight", bodyWeightHint: "(kg per bird)", bodyWeightPh: "e.g., 2.5",
                 medDetails: "💉 Medication Details",
+                productType: "Type",
+                productTypeHint: "(select medicine or vitamin)",
+                typeMedicine: "Medicine",
+                typeVitamin: "Vitamin",
                 doseRate: "Prescribed Dose Rate",
-                doseRateHintPowder: "(mg per kg body weight)",
-                doseRateHintLiquid: "(mL per litre of water)",
-                doseRatePhPowder: "e.g., 10", doseRatePhLiquid: "e.g., 2",
+                doseRateHintPowderMedicine: "(mg per kg body weight)",
+                doseRatePhPowderMedicine: "e.g., 10",
+                doseRateHintPowderVitamin: "(mg per litre of water)",
+                doseRatePhPowderVitamin: "e.g., 200",
+                doseRateHintLiquidMedicine: "(mL per litre of water)",
+                doseRatePhLiquidMedicine: "e.g., 2",
+                doseRateHintLiquidVitamin: "(mL per litre of water)",
+                doseRatePhLiquidVitamin: "e.g., 2",
                 productStrength: "Product Strength",
                 strengthHintPowder: "(% active ingredient)",
-                strengthHintLiquid: "(% w/v = g per 100 mL)",
                 productStrengthPh: "e.g., 10",
                 farmParams: "📊 Farm Parameters",
                 feedIntake: "Daily Feed Intake", feedIntakeHint: "(kg for the whole flock)", feedIntakePh: "e.g., 120",
@@ -383,8 +419,10 @@
                 concentrationPowder: "Concentration in Water",
                 concentrationLiquid: "Concentration in Water",
                 warningTitle: "⚠️ Important Reminders:",
-                warningTextPowder: "• Always follow your veterinarian's prescription<br>• Check product label for specific instructions<br>• Observe withdrawal periods before slaughter<br>• Use current live bird count and weight for accuracy<br>• Powder is measured in mg (or g for large amounts)<br>• Solution water volume is calculated for 4 hours",
-                warningTextLiquid: "• Always follow your veterinarian's prescription<br>• Check product label for specific instructions<br>• Observe withdrawal periods before slaughter<br>• Liquid dose is measured in mL per litre of water<br>• % strength is w/v (g per 100 mL)<br>• Solution water volume is calculated for 4 hours",
+                warningTextPowderMedicine: "• Always follow your veterinarian's prescription<br>• Check product label for specific instructions<br>• Observe withdrawal periods before slaughter<br>• Use current live bird count and weight for accuracy<br>• Powder medicine is measured in mg (or g for large amounts)<br>• Solution water volume is calculated for 4 hours",
+                warningTextPowderVitamin: "• Always follow your veterinarian's prescription<br>• Check product label for specific instructions<br>• Observe withdrawal periods before slaughter<br>• Powder vitamin dose is based on water consumption<br>• Powder vitamin is measured in mg (or g for large amounts)<br>• Solution water volume is calculated for 4 hours",
+                warningTextLiquidMedicine: "• Always follow your veterinarian's prescription<br>• Check product label for specific instructions<br>• Observe withdrawal periods before slaughter<br>• Liquid medicine dose is measured in mL per litre of water<br>• Solution water volume is calculated for 4 hours",
+                warningTextLiquidVitamin: "• Always follow your veterinarian's prescription<br>• Check product label for specific instructions<br>• Observe withdrawal periods before slaughter<br>• Liquid vitamin dose is based on water consumption<br>• Liquid vitamin is measured in mL (or L for large amounts)<br>• Solution water volume is calculated for 4 hours",
                 alertFill: "Please fill in all fields",
                 alertPositive: "All values must be greater than 0"
             },
@@ -397,13 +435,21 @@
                 birdCount: "ចំនួនមាន់រស់", birdCountHint: "(ចំនួនមាន់)", birdCountPh: "ឧ. ១០០០",
                 bodyWeight: "ទម្ងន់ខ្លួនមធ្យម", bodyWeightHint: "(គីឡូក្រាមក្នុងមួយក្បាល)", bodyWeightPh: "ឧ. ២.៥",
                 medDetails: "💉 ព័ត៌មានលម្អិតអំពីថ្នាំ",
+                productType: "ប្រភេទ",
+                productTypeHint: "(ជ្រើសរើសថ្នាំ ឬវីតាមីន)",
+                typeMedicine: "ថ្នាំ",
+                typeVitamin: "វីតាមីន",
                 doseRate: "កម្រិតថ្នាំដែលបានចេញវេជ្ជបញ្ជា",
-                doseRateHintPowder: "(មីលីក្រាមក្នុងមួយគីឡូក្រាមទម្ងន់ខ្លួន)",
-                doseRateHintLiquid: "(មីលីលីត្រក្នុងមួយលីត្រទឹក)",
-                doseRatePhPowder: "ឧ. ១០", doseRatePhLiquid: "ឧ. ២",
+                doseRateHintPowderMedicine: "(មីលីក្រាមក្នុងមួយគីឡូក្រាមទម្ងន់ខ្លួន)",
+                doseRatePhPowderMedicine: "ឧ. ១០",
+                doseRateHintPowderVitamin: "(មីលីក្រាមក្នុងមួយលីត្រទឹក)",
+                doseRatePhPowderVitamin: "ឧ. ២០០",
+                doseRateHintLiquidMedicine: "(មីលីលីត្រក្នុងមួយលីត្រទឹក)",
+                doseRatePhLiquidMedicine: "ឧ. ២",
+                doseRateHintLiquidVitamin: "(មីលីលីត្រក្នុងមួយលីត្រទឹក)",
+                doseRatePhLiquidVitamin: "ឧ. ២",
                 productStrength: "កម្លាំងផលិតផល",
                 strengthHintPowder: "(% សារធាតុសកម្ម)",
-                strengthHintLiquid: "(% w/v = ក្រាមក្នុង ១០០ មីលីលីត្រ)",
                 productStrengthPh: "ឧ. ១០",
                 farmParams: "📊 ប៉ារ៉ាម៉ែត្រកសិដ្ឋាន",
                 feedIntake: "ការបរិភោគចំណីប្រចាំថ្ងៃ", feedIntakeHint: "(គីឡូក្រាមសម្រាប់ហ្វូងទាំងមូល)", feedIntakePh: "ឧ. ១២០",
@@ -418,8 +464,10 @@
                 concentrationPowder: "កំហាប់ក្នុងទឹក",
                 concentrationLiquid: "កំហាប់ក្នុងទឹក",
                 warningTitle: "⚠️ ការរំលឹកសំខាន់ៗ:",
-                warningTextPowder: "• សូមអនុវត្តតាមវេជ្ជបញ្ជារបស់សត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផលសម្រាប់ការណែនាំលម្អិត<br>• គោរពតាមរយៈពេលផ្អាកថ្នាំមុនសម្លាប់<br>• ប្រើចំនួនមាន់រស់ និងទម្ងន់បច្ចុប្បន្នដើម្បីភាពត្រឹមត្រូវ<br>• ម្សៅត្រូវបានវាស់ជា mg (ឬ g សម្រាប់បរិមាណធំ)<br>• បរិមាណទឹកសូលុយស្យុងត្រូវបានគណនាសម្រាប់ ៤ ម៉ោង",
-                warningTextLiquid: "• សូមអនុវត្តតាមវេជ្ជបញ្ជារបស់សត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផលសម្រាប់ការណែនាំលម្អិត<br>• គោរពតាមរយៈពេលផ្អាកថ្នាំមុនសម្លាប់<br>• កម្រិតទឹកត្រូវបានវាស់ជា mL ក្នុងមួយលីត្រទឹក<br>• % កម្លាំងគឺ w/v (ក្រាមក្នុង ១០០ មីលីលីត្រ)<br>• បរិមាណទឹកសូលុយស្យុងត្រូវបានគណនាសម្រាប់ ៤ ម៉ោង",
+                warningTextPowderMedicine: "• សូមអនុវត្តតាមវេជ្ជបញ្ជារបស់សត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផលសម្រាប់ការណែនាំលម្អិត<br>• គោរពតាមរយៈពេលផ្អាកថ្នាំមុនសម្លាប់<br>• ប្រើចំនួនមាន់រស់ និងទម្ងន់បច្ចុប្បន្នដើម្បីភាពត្រឹមត្រូវ<br>• ម្សៅថ្នាំត្រូវបានវាស់ជា mg (ឬ g សម្រាប់បរិមាណធំ)<br>• បរិមាណទឹកសូលុយស្យុងត្រូវបានគណនាសម្រាប់ ៤ ម៉ោង",
+                warningTextPowderVitamin: "• សូមអនុវត្តតាមវេជ្ជបញ្ជារបស់សត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផលសម្រាប់ការណែនាំលម្អិត<br>• គោរពតាមរយៈពេលផ្អាកថ្នាំមុនសម្លាប់<br>• កម្រិតវីតាមីនម្សៅគឺផ្អែកលើការប្រើប្រាស់ទឹក<br>• ម្សៅវីតាមីនត្រូវបានវាស់ជា mg (ឬ g សម្រាប់បរិមាណធំ)<br>• បរិមាណទឹកសូលុយស្យុងត្រូវបានគណនាសម្រាប់ ៤ ម៉ោង",
+                warningTextLiquidMedicine: "• សូមអនុវត្តតាមវេជ្ជបញ្ជារបស់សត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផលសម្រាប់ការណែនាំលម្អិត<br>• គោរពតាមរយៈពេលផ្អាកថ្នាំមុនសម្លាប់<br>• កម្រិតថ្នាំទឹកត្រូវបានវាស់ជា mL ក្នុងមួយលីត្រទឹក<br>• បរិមាណទឹកសូលុយស្យុងត្រូវបានគណនាសម្រាប់ ៤ ម៉ោង",
+                warningTextLiquidVitamin: "• សូមអនុវត្តតាមវេជ្ជបញ្ជារបស់សត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផលសម្រាប់ការណែនាំលម្អិត<br>• គោរពតាមរយៈពេលផ្អាកថ្នាំមុនសម្លាប់<br>• កម្រិតវីតាមីនទឹកគឺផ្អែកលើការប្រើប្រាស់ទឹក<br>• វីតាមីនទឹកត្រូវបានវាស់ជា mL (ឬ L សម្រាប់បរិមាណធំ)<br>• បរិមាណទឹកសូលុយស្យុងត្រូវបានគណនាសម្រាប់ ៤ ម៉ោង",
                 alertFill: "សូមបំពេញគ្រប់ប្រអប់ទាំងអស់",
                 alertPositive: "តម្លៃទាំងអស់ត្រូវតែធំជាង ០"
             }
@@ -427,57 +475,150 @@
 
         let currentLang = localStorage.getItem('lang') || 'km';
         let currentMedType = localStorage.getItem('medType') || 'powder';
+        let currentProductType = localStorage.getItem('productType') || 'medicine';
+
+        let isProductTypeChanging = false;
+
+        function getDoseKey(suffix) {
+            const med = currentMedType;
+            const prod = currentProductType;
+            return `doseRate${suffix}${med.charAt(0).toUpperCase() + med.slice(1)}${prod.charAt(0).toUpperCase() + prod.slice(1)}`;
+        }
+
+        function shouldShowFlockSection() {
+            return currentMedType === 'powder' && currentProductType === 'medicine';
+        }
+
+        function shouldShowStrengthField() {
+            return currentMedType === 'powder';
+        }
 
         function setMedType(type) {
-            if (type !== currentMedType) resetAllInputs();
-            currentMedType = type;
-            localStorage.setItem('medType', type);
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.type === type));
-            document.getElementById('flockSection').classList.toggle('hidden', type === 'liquid');
+            if (type !== currentMedType) {
+                currentMedType = type;
+                localStorage.setItem('medType', type);
+                resetAllInputs();
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.type === type));
+            }
+            updateVisibility();
             updateDynamicLabels();
         }
 
+        function setProductType(type) {
+            if (isProductTypeChanging) return;
+            if (type === currentProductType) return;
+
+            isProductTypeChanging = true;
+            currentProductType = type;
+            localStorage.setItem('productType', type);
+
+            resetFormFieldsOnly();
+            updateVisibility();
+            updateDynamicLabels();
+
+            isProductTypeChanging = false;
+        }
+
         function resetAllInputs() {
-            ['birdCount','bodyWeight','doseRate','productStrength','feedIntake'].forEach(id => document.getElementById(id).value = '');
+            ['birdCount','bodyWeight','doseRate','productStrength','feedIntake'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
             document.getElementById('lightHours').value = DEFAULT_LIGHT_HOURS;
             document.getElementById('mixerPercent').value = DEFAULT_MIXER_PERCENT;
-            ['productAmount','solutionWater','concentration'].forEach(id => document.getElementById(id).textContent = '-');
-            document.getElementById('results').classList.remove('show');
+            document.getElementById('productType').value = 'medicine';
+            currentProductType = 'medicine';
+            localStorage.setItem('productType', 'medicine');
+            clearResults();
             if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+        }
+
+        function resetFormFieldsOnly() {
+            ['birdCount','bodyWeight','doseRate','productStrength','feedIntake'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            document.getElementById('lightHours').value = DEFAULT_LIGHT_HOURS;
+            document.getElementById('mixerPercent').value = DEFAULT_MIXER_PERCENT;
+            clearResults();
+            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+        }
+
+        function clearResults() {
+            ['productAmount','solutionWater','concentration'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = '-';
+            });
+            document.getElementById('results').classList.remove('show');
+        }
+
+        function updateVisibility() {
+            requestAnimationFrame(() => {
+                document.getElementById('flockSection').classList.toggle('hidden', !shouldShowFlockSection());
+                document.getElementById('strengthGroup').classList.toggle('hidden', !shouldShowStrengthField());
+            });
         }
 
         function updateDynamicLabels() {
             const t = translations[currentLang];
+
+            const doseHintKey = getDoseKey('Hint');
             const doseHint = document.getElementById('doseRateHint');
-            doseHint.textContent = currentMedType === 'liquid' ? t.doseRateHintLiquid : t.doseRateHintPowder;
-            doseHint.setAttribute('data-i18n', currentMedType === 'liquid' ? 'doseRateHintLiquid' : 'doseRateHintPowder');
+            if (doseHint && t[doseHintKey]) {
+                doseHint.textContent = t[doseHintKey];
+                doseHint.setAttribute('data-i18n', doseHintKey);
+            }
 
+            const dosePhKey = getDoseKey('Ph');
             const doseInput = document.getElementById('doseRate');
-            doseInput.placeholder = currentMedType === 'liquid' ? t.doseRatePhLiquid : t.doseRatePhPowder;
+            if (doseInput && t[dosePhKey]) doseInput.placeholder = t[dosePhKey];
 
-            const sHint = document.getElementById('strengthHint');
-            sHint.textContent = currentMedType === 'liquid' ? t.strengthHintLiquid : t.strengthHintPowder;
-            sHint.setAttribute('data-i18n', currentMedType === 'liquid' ? 'strengthHintLiquid' : 'strengthHintPowder');
+            const strengthHint = document.getElementById('strengthHint');
+            if (strengthHint) {
+                strengthHint.textContent = t.strengthHintPowder;
+                strengthHint.setAttribute('data-i18n', 'strengthHintPowder');
+            }
 
             document.getElementById('productAmountLabel').textContent = currentMedType === 'liquid' ? t.productAmountLiquid : t.productAmountPowder;
             document.getElementById('concentrationLabel').textContent = currentMedType === 'liquid' ? t.concentrationLiquid : t.concentrationPowder;
-            document.getElementById('warningText').innerHTML = currentMedType === 'liquid' ? t.warningTextLiquid : t.warningTextPowder;
+
+            const warningKey = `warningText${currentMedType.charAt(0).toUpperCase() + currentMedType.slice(1)}${currentProductType.charAt(0).toUpperCase() + currentProductType.slice(1)}`;
+            const warningText = document.getElementById('warningText');
+            if (warningText && t[warningKey]) {
+                warningText.innerHTML = t[warningKey];
+                warningText.setAttribute('data-i18n', warningKey);
+            }
         }
 
         function setLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('lang', lang);
             document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+
+            const dynamicKeys = [
+                'doseRateHintPowderMedicine','doseRateHintPowderVitamin',
+                'doseRateHintLiquidMedicine','doseRateHintLiquidVitamin',
+                'doseRatePhPowderMedicine','doseRatePhPowderVitamin',
+                'doseRatePhLiquidMedicine','doseRatePhLiquidVitamin',
+                'strengthHintPowder',
+                'productAmountPowder','productAmountLiquid',
+                'concentrationPowder','concentrationLiquid',
+                'warningTextPowderMedicine','warningTextPowderVitamin',
+                'warningTextLiquidMedicine','warningTextLiquidVitamin'
+            ];
+
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (['doseRateHintPowder','doseRateHintLiquid','doseRatePhPowder','doseRatePhLiquid','strengthHintPowder','strengthHintLiquid','productAmountPowder','productAmountLiquid','concentrationPowder','concentrationLiquid','warningTextPowder','warningTextLiquid'].includes(key)) return;
+                if (dynamicKeys.includes(key)) return;
                 if (translations[lang][key]) el.innerHTML = translations[lang][key];
             });
+
             document.querySelectorAll('[data-placeholder-i18n]').forEach(el => {
                 const key = el.getAttribute('data-placeholder-i18n');
-                if (['doseRatePhPowder','doseRatePhLiquid'].includes(key)) return;
+                if (['doseRatePhPowderMedicine','doseRatePhPowderVitamin','doseRatePhLiquidMedicine','doseRatePhLiquidVitamin'].includes(key)) return;
                 if (translations[lang][key]) el.placeholder = translations[lang][key];
             });
+
             document.documentElement.lang = lang === 'km' ? 'km' : 'en';
             updateDynamicLabels();
         }
@@ -485,50 +626,84 @@
         function t(key) { return translations[currentLang][key] || translations['en'][key]; }
 
         function clearForm() {
-            resetAllInputs();
-            if (currentMedType === 'liquid') document.getElementById('doseRate').focus();
-            else document.getElementById('birdCount').focus();
+            resetFormFieldsOnly();
+            updateVisibility();
+            updateDynamicLabels();
+            if (shouldShowFlockSection()) document.getElementById('birdCount').focus();
+            else document.getElementById('doseRate').focus();
         }
 
         function calculate() {
             const dose = parseFloat(document.getElementById('doseRate').value);
-            const strength = parseFloat(document.getElementById('productStrength').value);
             const feedIntake = parseFloat(document.getElementById('feedIntake').value);
             const lightHours = parseFloat(document.getElementById('lightHours').value);
             const mixerPercent = parseFloat(document.getElementById('mixerPercent').value);
-            let birds, bw;
-            if (currentMedType === 'powder') {
+
+            let birds, bw, strength;
+            if (shouldShowFlockSection()) {
                 birds = parseFloat(document.getElementById('birdCount').value);
                 bw = parseFloat(document.getElementById('bodyWeight').value);
             }
+            if (shouldShowStrengthField()) {
+                strength = parseFloat(document.getElementById('productStrength').value);
+            }
 
-            if (currentMedType === 'powder') {
+            if (shouldShowFlockSection()) {
                 if (!birds || !bw || !dose || !strength || !feedIntake || !lightHours || !mixerPercent) { alert(t('alertFill')); return; }
                 if (birds <= 0 || bw <= 0 || dose <= 0 || strength <= 0 || feedIntake <= 0 || lightHours <= 0 || mixerPercent <= 0) { alert(t('alertPositive')); return; }
-            } else {
+            } else if (shouldShowStrengthField()) {
                 if (!dose || !strength || !feedIntake || !lightHours || !mixerPercent) { alert(t('alertFill')); return; }
                 if (dose <= 0 || strength <= 0 || feedIntake <= 0 || lightHours <= 0 || mixerPercent <= 0) { alert(t('alertPositive')); return; }
+            } else {
+                if (!dose || !feedIntake || !lightHours || !mixerPercent) { alert(t('alertFill')); return; }
+                if (dose <= 0 || feedIntake <= 0 || lightHours <= 0 || mixerPercent <= 0) { alert(t('alertPositive')); return; }
             }
 
             const waterDay = feedIntake * 2;
             const waterHour = waterDay / lightHours;
-            const solutionWater = waterHour * 4 * (mixerPercent / 100);
 
-            let productAmount, productUnit, concentration;
+            let productAmount, productUnit, concentration, solutionWater, totalDose;
 
-            if (currentMedType === 'powder') {
-                const totalDose = birds * bw * dose;
+            if (currentMedType === 'powder' && currentProductType === 'medicine') {
+                totalDose = birds * bw * dose;
                 productAmount = totalDose / (strength / 100);
                 if (productAmount >= 1000) { productAmount /= 1000; productUnit = 'g'; } else { productUnit = 'mg'; }
+                solutionWater = waterHour * (mixerPercent / 100) * 4;
                 concentration = totalDose / solutionWater;
+
                 document.getElementById('productAmount').textContent = formatNumber(productAmount) + ' ' + productUnit;
                 document.getElementById('solutionWater').textContent = formatNumber(solutionWater) + ' L';
                 document.getElementById('concentration').textContent = formatNumber(concentration) + ' mg/L';
-            } else {
-                const dailyWater = feedIntake * 2;
-                productAmount = dailyWater * dose;
+
+            } else if (currentMedType === 'powder' && currentProductType === 'vitamin') {
+                totalDose = waterHour * 4 * dose;
+                productAmount = totalDose / (strength / 100);
+                if (productAmount >= 1000) { productAmount /= 1000; productUnit = 'g'; } else { productUnit = 'mg'; }
+                solutionWater = waterHour * (mixerPercent / 100) * 4;
+                concentration = totalDose / solutionWater;
+
+                document.getElementById('productAmount').textContent = formatNumber(productAmount) + ' ' + productUnit;
+                document.getElementById('solutionWater').textContent = formatNumber(solutionWater) + ' L';
+                document.getElementById('concentration').textContent = formatNumber(concentration) + ' mg/L';
+
+            } else if (currentMedType === 'liquid' && currentProductType === 'medicine') {
+                const dailyWaterConsumption = feedIntake * 2;
+                productAmount = dailyWaterConsumption * dose;
+                solutionWater = waterHour * (mixerPercent / 100) * 4;
                 concentration = dose;
+
                 document.getElementById('productAmount').textContent = formatNumber(productAmount) + ' mL';
+                document.getElementById('solutionWater').textContent = formatNumber(solutionWater) + ' L';
+                document.getElementById('concentration').textContent = formatNumber(concentration) + ' mL/L';
+
+            } else {
+                totalDose = waterHour * 4 * dose;
+                productAmount = totalDose;
+                if (productAmount >= 1000) { productAmount /= 1000; productUnit = 'L'; } else { productUnit = 'mL'; }
+                solutionWater = waterHour * (mixerPercent / 100) * 4;
+                concentration = totalDose / solutionWater;
+
+                document.getElementById('productAmount').textContent = formatNumber(productAmount) + ' ' + productUnit;
                 document.getElementById('solutionWater').textContent = formatNumber(solutionWater) + ' L';
                 document.getElementById('concentration').textContent = formatNumber(concentration) + ' mL/L';
             }
@@ -562,9 +737,18 @@
             input.addEventListener('keypress', e => { if (e.key === 'Enter') calculate(); });
         });
 
+        document.getElementById('productType').addEventListener('change', function() {
+            setProductType(this.value);
+        });
+
         initLightHoursSelect();
         setLanguage(currentLang);
-        setMedType(currentMedType);
+        currentMedType = localStorage.getItem('medType') || 'powder';
+        currentProductType = localStorage.getItem('productType') || 'medicine';
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.type === currentMedType));
+        document.getElementById('productType').value = currentProductType;
+        updateVisibility();
+        updateDynamicLabels();
     </script>
 </body>
 </html>
