@@ -147,6 +147,29 @@
             color: white;
         }
 
+        /* ===== Tab Instruction (WHITE CARD) ===== */
+        .tab-instruction {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .tab-instruction p {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .tab-instruction span {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
         /* ===== Tab Selector ===== */
         .tab-selector {
             display: flex;
@@ -276,7 +299,6 @@
             gap: 12px;
         }
 
-        /* ===== Hidden Form Groups ===== */
         .form-group.hidden {
             max-height: 0;
             overflow: hidden;
@@ -356,14 +378,8 @@
             grid-column: 1 / -1;
         }
 
-        .result-card.primary .result-label {
-            color: rgba(255,255,255,0.85);
-        }
-
-        .result-card.primary .result-value {
-            color: white;
-            font-size: 28px;
-        }
+        .result-card.primary .result-label { color: rgba(255,255,255,0.85); }
+        .result-card.primary .result-value { color: white; font-size: 28px; }
 
         .result-label {
             font-size: 11px;
@@ -382,9 +398,7 @@
             transition: all 0.3s ease;
         }
 
-        .result-value.updating {
-            animation: pulseResult 0.5s ease;
-        }
+        .result-value.updating { animation: pulseResult 0.5s ease; }
 
         @keyframes pulseResult {
             0% { transform: scale(1); }
@@ -399,7 +413,6 @@
             margin-left: 2px;
         }
 
-        /* ===== Circular Progress ===== */
         .progress-ring {
             position: absolute;
             top: 12px; right: 12px;
@@ -407,10 +420,7 @@
         }
 
         .progress-ring svg { transform: rotate(-90deg); }
-        .progress-ring circle {
-            fill: none;
-            stroke-width: 4;
-        }
+        .progress-ring circle { fill: none; stroke-width: 4; }
         .progress-ring .bg { stroke: rgba(255,255,255,0.2); }
         .progress-ring .fg {
             stroke: white;
@@ -418,7 +428,6 @@
             transition: stroke-dashoffset 0.5s ease;
         }
 
-        /* ===== Warning Card ===== */
         .warning {
             background: linear-gradient(135deg, #FFF8E1 0%, #FFF3CD 100%);
             border-left: 4px solid var(--warning);
@@ -436,7 +445,6 @@
             color: #6B4E00;
         }
 
-        /* ===== Recalc Indicator ===== */
         .recalc-indicator {
             display: none;
             font-size: 12px;
@@ -458,7 +466,6 @@
             100% { opacity: 0; }
         }
 
-        /* ===== Social Icons ===== */
         .social-bar {
             display: flex;
             justify-content: center;
@@ -485,7 +492,6 @@
 
         .social-icon svg { width: 18px; height: 18px; fill: currentColor; }
 
-        /* ===== Footer ===== */
         .footer {
             text-align: center;
             padding: 20px 16px;
@@ -507,7 +513,6 @@
             50% { transform: scale(1.2); }
         }
 
-        /* ===== Responsive ===== */
         @media (max-width: 480px) {
             .greeting-card { padding: 18px; }
             .greeting-text h2 { font-size: 18px; }
@@ -515,6 +520,7 @@
             .result-card.primary { grid-column: 1; }
             .button-group { grid-template-columns: 1fr; }
             .main-title { font-size: 26px; }
+            .tab-instruction p { font-size: 14px; }
         }
     </style>
 </head>
@@ -546,19 +552,21 @@
             <h3 class="sub-title" data-i18n="subTitle">Mini app create by Roat Ag</h3>
         </div>
 
-        <!-- Ad Banner (MOVED HERE) -->
+        <!-- Ad Banner -->
         <div class="ad-banner">
             <span>📢 Advertisement Space</span>
         </div>
 
-        <!-- Tab Selector -->
-        <div class="card-title">
-            <div class="card-icon"></div>
-            <span data-i18n="medChoose">Choose what type of medicine/vitamin you use</span>
+        <!-- Tab Instruction (WHITE CARD) -->
+        <div class="tab-instruction">
+            <p data-i18n="chooseTypeTitle">Choose what type of medicine/vitamin you use</p>
+            <span data-i18n="chooseTypeSub">(Powder or Liquid)</span>
         </div>
+
+        <!-- Tab Selector -->
         <div class="tab-selector">
             <button class="tab-btn active" data-type="powder" onclick="setMedType('powder')">
-                <span class="tab-icon">🌾</span>
+                <span class="tab-icon">🧂</span>
                 <span data-i18n="tabPowder">Powder</span>
             </button>
             <button class="tab-btn" data-type="liquid" onclick="setMedType('liquid')">
@@ -751,7 +759,6 @@
         const DEFAULT_LIGHT_HOURS = 17;
         const DEFAULT_MIXER_PERCENT = 2;
 
-        // Set current date
         const now = new Date();
         document.getElementById('currentDay').textContent = now.getDate();
         document.getElementById('currentMonth').textContent = now.toLocaleString('en', { month: 'short' });
@@ -772,6 +779,8 @@
             en: {
                 mainTitle: "Dose Calculator",
                 subTitle: "Mini app create by Roat Ag",
+                chooseTypeTitle: "Choose what type of medicine/vitamin you use",
+                chooseTypeSub: "(Powder or Liquid)",
                 greeting: "Hey, Farmer! 👋",
                 greetingSub: "Calculate doses for your flock",
                 tabPowder: "Powder",
@@ -781,7 +790,6 @@
                 birdCountPh: "1000",
                 bodyWeight: "Avg Weight",
                 bodyWeightPh: "2.5",
-              ​​​​  medChoose: "Choose what type of medicine/vitamin you use​ (Powder or Liquid)",
                 medDetails: "Medication Details",
                 productType: "Type",
                 productTypeHint: "(medicine or vitamin)",
@@ -825,8 +833,10 @@
             km: {
                 mainTitle: "ម៉ាស៊ីនគណនាកម្រិតថ្នាំ",
                 subTitle: "កម្មវិធីតូចបង្កើតដោយ Roat Ag",
+                chooseTypeTitle: "ជ្រើសរើសប្រភេទថ្នាំ ឬវីតាមីនដែលអ្នកប្រើ",
+                chooseTypeSub: "(ម្សៅ ឬ ទឹក)",
                 greeting: "សួស្តី កសិករ! 👋",
-                greetingSub: "គណនាកម្រិតថ្នាំសម្រាប់មាន់",
+                greetingSub: "គណនាកម្រិតថ្នាំសម្រាប់ហ្វូងមាន់",
                 tabPowder: "ម្សៅ",
                 tabLiquid: "ទឹក",
                 flockInfo: "ព័ត៌មានហ្វូងមាន់",
@@ -834,7 +844,6 @@
                 birdCountPh: "១០០០",
                 bodyWeight: "ទម្ងន់មធ្យម",
                 bodyWeightPh: "២.៥",
-                medChoose: "សូមជ្រើសរើសប្រភេទ ថ្នាំ/វីតាមីន ដែលអ្នកប្រើប្រាស់ (ម្សៅ រឺ ទឹក)",
                 medDetails: "ព័ត៌មានថ្នាំ",
                 productType: "ប្រភេទ",
                 productTypeHint: "(ថ្នាំ ឬវីតាមីន)",
