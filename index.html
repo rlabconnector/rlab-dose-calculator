@@ -15,29 +15,52 @@
             --accent: #D96B5A;
             --accent-dark: #B8523F;
             --accent-light: #F4E4E0;
-            --bg: #F5F5F7;
-            --card: #FFFFFF;
+            --bg: rgba(255, 252, 248, 0.85);
+            --card: rgba(255, 255, 255, 0.92);
             --text: #1A1A1A;
-            --text-secondary: #8E8E93;
-            --text-tertiary: #C7C7CC;
-            --border: #E5E5EA;
+            --text-secondary: #6B6B70;
+            --text-tertiary: #9E9EA3;
+            --border: rgba(229, 229, 234, 0.6);
             --success: #34C759;
             --warning: #FF9500;
         }
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg);
             color: var(--text);
             padding: 16px;
             margin-top: 20px;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            position: relative;
+            background: #FFE8D6;
+        }
+
+        /* ===== Illustrated Background ===== */
+        .bg-illustration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-illustration svg {
+            width: 100%;
+            height: 100%;
         }
 
         html[lang="km"] body { font-family: 'Siemreap', 'Inter', serif; }
 
-        .container { max-width: 640px; margin: 0 auto; }
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
 
         /* ===== Title Section ===== */
         .title-section {
@@ -86,10 +109,13 @@
         /* ===== Greeting Section ===== */
         .greeting-card {
             background: var(--card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-radius: 20px;
             padding: 24px;
             margin-bottom: 16px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid rgba(255,255,255,0.5);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -105,7 +131,7 @@
             border: 2px solid var(--border);
             display: flex; flex-direction: column;
             align-items: center; justify-content: center;
-            background: var(--card);
+            background: rgba(255,255,255,0.8);
         }
 
         .date-day { font-size: 22px; font-weight: 800; line-height: 1; }
@@ -126,7 +152,7 @@
 
         .lang-toggle {
             display: flex;
-            background: var(--bg);
+            background: rgba(245, 245, 247, 0.8);
             border-radius: 12px;
             padding: 4px;
             gap: 2px;
@@ -147,14 +173,17 @@
             color: white;
         }
 
-        /* ===== Tab Instruction (WHITE CARD) ===== */
+        /* ===== Tab Instruction ===== */
         .tab-instruction {
             background: var(--card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-radius: 16px;
             padding: 16px 20px;
             margin-bottom: 12px;
             text-align: center;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid rgba(255,255,255,0.5);
         }
 
         .tab-instruction p {
@@ -173,11 +202,13 @@
         /* ===== Tab Selector ===== */
         .tab-selector {
             display: flex;
-            background: var(--bg);
+            background: rgba(245, 245, 247, 0.7);
+            backdrop-filter: blur(10px);
             border-radius: 14px;
             padding: 5px;
             margin-bottom: 16px;
             gap: 4px;
+            border: 1px solid rgba(255,255,255,0.4);
         }
 
         .tab-btn {
@@ -209,10 +240,13 @@
         /* ===== Cards ===== */
         .card {
             background: var(--card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-radius: 20px;
             padding: 20px;
             margin-bottom: 16px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid rgba(255,255,255,0.5);
         }
 
         .card-header {
@@ -268,7 +302,7 @@
             border: 1.5px solid var(--border);
             border-radius: 12px;
             font-size: 15px;
-            background: var(--bg);
+            background: rgba(245, 245, 247, 0.6);
             color: var(--text);
             font-family: inherit;
             font-weight: 500;
@@ -281,7 +315,7 @@
         input[type="number"]:focus, select:focus {
             outline: none;
             border-color: var(--accent);
-            background: var(--card);
+            background: rgba(255,255,255,0.9);
             box-shadow: 0 0 0 3px var(--accent-light);
         }
 
@@ -335,6 +369,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
+            box-shadow: 0 4px 12px rgba(217, 107, 90, 0.3);
         }
 
         .button:active {
@@ -343,13 +378,14 @@
         }
 
         .button-secondary {
-            background: var(--bg);
+            background: var(--card);
             color: var(--text);
             border: 1.5px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
 
         .button-secondary:active {
-            background: var(--border);
+            background: rgba(245, 245, 247, 0.9);
         }
 
         /* ===== Results ===== */
@@ -364,7 +400,7 @@
         }
 
         .result-card {
-            background: var(--bg);
+            background: rgba(245, 245, 247, 0.7);
             border-radius: 16px;
             padding: 16px;
             position: relative;
@@ -477,11 +513,13 @@
             width: 40px; height: 40px;
             border-radius: 12px;
             background: var(--card);
+            backdrop-filter: blur(10px);
             display: flex; align-items: center; justify-content: center;
             text-decoration: none;
             color: var(--text);
             transition: all 0.2s;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid rgba(255,255,255,0.5);
         }
 
         .social-icon:hover, .social-icon:active {
@@ -498,6 +536,11 @@
             font-size: 12px;
             color: var(--text-secondary);
             line-height: 1.6;
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            margin-top: 16px;
+            border: 1px solid rgba(255,255,255,0.5);
         }
 
         .footer-credit { font-weight: 600; color: var(--text); }
@@ -525,6 +568,274 @@
     </style>
 </head>
 <body>
+    <!-- ===== Illustrated Background ===== -->
+    <div class="bg-illustration">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Sky gradient -->
+                <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FFD4A8;stop-opacity:1" />
+                    <stop offset="30%" style="stop-color:#FFB88C;stop-opacity:1" />
+                    <stop offset="60%" style="stop-color:#FF9E8A;stop-opacity:1" />
+                    <stop offset="85%" style="stop-color:#E8A0BF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#C9A0DC;stop-opacity:1" />
+                </linearGradient>
+                
+                <!-- Sun glow -->
+                <radialGradient id="sunGlow" cx="50%" cy="40%" r="30%">
+                    <stop offset="0%" style="stop-color:#FFF5E0;stop-opacity:1" />
+                    <stop offset="40%" style="stop-color:#FFE4B5;stop-opacity:0.8" />
+                    <stop offset="100%" style="stop-color:#FFD4A8;stop-opacity:0" />
+                </radialGradient>
+                
+                <!-- Water gradient -->
+                <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FFD4B8;stop-opacity:0.8" />
+                    <stop offset="50%" style="stop-color:#FFB8A0;stop-opacity:0.6" />
+                    <stop offset="100%" style="stop-color:#E8A0BF;stop-opacity:0.4" />
+                </linearGradient>
+                
+                <!-- Hill gradients -->
+                <linearGradient id="hillFar" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#B8A0C8;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#9B8BB4;stop-opacity:1" />
+                </linearGradient>
+                
+                <linearGradient id="hillMid" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#D4A88C;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#C49070;stop-opacity:1" />
+                </linearGradient>
+                
+                <linearGradient id="hillNear" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#E8C8A0;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#D4A878;stop-opacity:1" />
+                </linearGradient>
+                
+                <linearGradient id="fieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#C8D8A0;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#A8C078;stop-opacity:1" />
+                </linearGradient>
+                
+                <!-- Cloud filter -->
+                <filter id="cloudBlur">
+                    <feGaussianBlur stdDeviation="8"/>
+                </filter>
+            </defs>
+            
+            <!-- Sky -->
+            <rect width="1440" height="900" fill="url(#skyGrad)"/>
+            
+            <!-- Sun glow -->
+            <circle cx="720" cy="320" r="400" fill="url(#sunGlow)"/>
+            
+            <!-- Sun -->
+            <circle cx="720" cy="340" r="60" fill="#FFF5E0" opacity="0.9"/>
+            
+            <!-- Clouds -->
+            <g filter="url(#cloudBlur)" opacity="0.6">
+                <ellipse cx="200" cy="150" rx="120" ry="30" fill="#FFF5E0"/>
+                <ellipse cx="250" cy="140" rx="80" ry="25" fill="#FFF5E0"/>
+                <ellipse cx="1100" cy="180" rx="150" ry="35" fill="#FFE8D0"/>
+                <ellipse cx="1180" cy="170" rx="100" ry="28" fill="#FFE8D0"/>
+                <ellipse cx="600" cy="120" rx="100" ry="22" fill="#FFF0E0"/>
+                <ellipse cx="900" cy="200" rx="130" ry="30" fill="#FFDCC0"/>
+            </g>
+            
+            <!-- Flying birds -->
+            <g fill="none" stroke="#8B7355" stroke-width="2" stroke-linecap="round" opacity="0.5">
+                <path d="M 300 200 Q 305 195 310 200 Q 315 195 320 200"/>
+                <path d="M 340 180 Q 345 175 350 180 Q 355 175 360 180"/>
+                <path d="M 1050 220 Q 1055 215 1060 220 Q 1065 215 1070 220"/>
+                <path d="M 1090 200 Q 1095 195 1100 200 Q 1105 195 1110 200"/>
+                <path d="M 1120 230 Q 1125 225 1130 230 Q 1135 225 1140 230"/>
+            </g>
+            
+            <!-- Far mountains (purple) -->
+            <path d="M 0 450 L 150 380 L 280 420 L 400 350 L 520 400 L 650 320 L 780 380 L 900 340 L 1020 390 L 1150 330 L 1280 400 L 1400 360 L 1440 380 L 1440 500 L 0 500 Z" fill="url(#hillFar)" opacity="0.7"/>
+            
+            <!-- Angkor Wat Temple silhouette (far) -->
+            <g opacity="0.5" fill="#8B7BA8">
+                <!-- Main temple structure -->
+                <rect x="620" y="380" width="200" height="60"/>
+                <!-- Central tower -->
+                <path d="M 700 380 L 720 320 L 740 380 Z"/>
+                <rect x="710" y="340" width="20" height="40"/>
+                <path d="M 715 340 L 720 310 L 725 340 Z"/>
+                <!-- Left towers -->
+                <path d="M 640 380 L 655 340 L 670 380 Z"/>
+                <rect x="650" y="355" width="10" height="25"/>
+                <path d="M 653 355 L 655 335 L 657 355 Z"/>
+                <!-- Right towers -->
+                <path d="M 770 380 L 785 340 L 800 380 Z"/>
+                <rect x="780" y="355" width="10" height="25"/>
+                <path d="M 783 355 L 785 335 L 787 355 Z"/>
+                <!-- Outer towers -->
+                <path d="M 625 380 L 635 360 L 645 380 Z"/>
+                <path d="M 795 380 L 805 360 L 815 380 Z"/>
+                <!-- Base platform -->
+                <rect x="610" y="435" width="220" height="10"/>
+                <rect x="600" y="440" width="240" height="8"/>
+            </g>
+            
+            <!-- Mid mountains (orange-brown) -->
+            <path d="M 0 520 L 100 480 L 220 510 L 350 460 L 480 500 L 600 450 L 750 490 L 880 440 L 1000 480 L 1120 450 L 1250 490 L 1380 460 L 1440 480 L 1440 580 L 0 580 Z" fill="url(#hillMid)" opacity="0.8"/>
+            
+            <!-- Small temple (mid) -->
+            <g opacity="0.6" fill="#A07850">
+                <rect x="180" y="470" width="80" height="30"/>
+                <path d="M 200 470 L 220 440 L 240 470 Z"/>
+                <rect x="215" y="450" width="10" height="20"/>
+                <path d="M 218 450 L 220 435 L 222 450 Z"/>
+                <rect x="170" y="495" width="100" height="8"/>
+            </g>
+            
+            <!-- Near hills (warm orange) -->
+            <path d="M 0 600 L 150 560 L 300 590 L 450 550 L 600 580 L 750 540 L 900 570 L 1050 550 L 1200 580 L 1350 560 L 1440 580 L 1440 680 L 0 680 Z" fill="url(#hillNear)"/>
+            
+            <!-- Rice fields / Green fields -->
+            <path d="M 0 650 Q 200 620 400 640 Q 600 660 800 630 Q 1000 600 1200 640 Q 1350 660 1440 640 L 1440 750 L 0 750 Z" fill="url(#fieldGrad)" opacity="0.9"/>
+            
+            <!-- Field rows (rice paddies) -->
+            <g stroke="#8FA860" stroke-width="1" opacity="0.4">
+                <path d="M 50 670 Q 200 660 350 670" fill="none"/>
+                <path d="M 100 685 Q 250 675 400 685" fill="none"/>
+                <path d="M 150 700 Q 300 690 450 700" fill="none"/>
+                <path d="M 500 660 Q 650 650 800 660" fill="none"/>
+                <path d="M 550 675 Q 700 665 850 675" fill="none"/>
+                <path d="M 600 690 Q 750 680 900 690" fill="none"/>
+                <path d="M 950 650 Q 1100 640 1250 650" fill="none"/>
+                <path d="M 1000 665 Q 1150 655 1300 665" fill="none"/>
+            </g>
+            
+            <!-- River / Water -->
+            <path d="M 400 720 Q 500 700 600 720 Q 700 740 800 720 Q 900 700 1000 720 Q 1050 730 1100 720 L 1100 780 Q 1000 790 900 780 Q 800 770 700 780 Q 600 790 500 780 Q 450 770 400 780 Z" fill="url(#waterGrad)" opacity="0.7"/>
+            
+            <!-- Water ripples -->
+            <g stroke="#FFF" stroke-width="1" opacity="0.3" fill="none">
+                <path d="M 500 735 Q 550 730 600 735"/>
+                <path d="M 650 740 Q 700 735 750 740"/>
+                <path d="M 800 730 Q 850 725 900 730"/>
+                <path d="M 550 750 Q 620 745 690 750"/>
+                <path d="M 750 755 Q 820 750 890 755"/>
+            </g>
+            
+            <!-- Foreground ground -->
+            <path d="M 0 750 Q 300 730 600 750 Q 900 770 1200 740 Q 1350 730 1440 750 L 1440 900 L 0 900 Z" fill="#D4B896"/>
+            
+            <!-- Foreground grass texture -->
+            <path d="M 0 780 Q 200 760 400 780 Q 600 800 800 770 Q 1000 750 1200 780 Q 1350 790 1440 770 L 1440 900 L 0 900 Z" fill="#B8A078" opacity="0.5"/>
+            
+            <!-- Chicken Farm Buildings -->
+            <g opacity="0.85">
+                <!-- Main barn -->
+                <rect x="100" y="700" width="120" height="60" fill="#C49070"/>
+                <path d="M 90 700 L 160 660 L 230 700 Z" fill="#A07050"/>
+                <rect x="130" y="720" width="25" height="40" fill="#8B6040"/>
+                <rect x="170" y="715" width="20" height="15" fill="#FFE8C0" opacity="0.7"/>
+                
+                <!-- Small shed -->
+                <rect x="240" y="720" width="60" height="40" fill="#B88060"/>
+                <path d="M 235 720 L 270 700 L 305 720 Z" fill="#906040"/>
+                
+                <!-- Silo -->
+                <rect x="320" y="690" width="30" height="70" fill="#D4A878" rx="5"/>
+                <path d="M 315 690 L 335 675 L 355 690 Z" fill="#B88060"/>
+            </g>
+            
+            <!-- Chickens -->
+            <g fill="#8B6040">
+                <!-- Chicken 1 -->
+                <ellipse cx="380" cy="755" rx="8" ry="6"/>
+                <circle cx="386" cy="750" r="4"/>
+                <path d="M 390 750 L 394 751 L 390 752 Z" fill="#D96B5A"/>
+                <path d="M 375 758 L 378 762 L 382 758" stroke="#8B6040" stroke-width="1" fill="none"/>
+                <path d="M 383 758 L 386 762 L 390 758" stroke="#8B6040" stroke-width="1" fill="none"/>
+                
+                <!-- Chicken 2 -->
+                <ellipse cx="420" cy="760" rx="7" ry="5" fill="#A07050"/>
+                <circle cx="425" cy="756" r="3.5" fill="#A07050"/>
+                <path d="M 429 756 L 432 757 L 429 758 Z" fill="#D96B5A"/>
+                <path d="M 416 763 L 418 766 L 421 763" stroke="#A07050" stroke-width="1" fill="none"/>
+                <path d="M 423 763 L 425 766 L 428 763" stroke="#A07050" stroke-width="1" fill="none"/>
+                
+                <!-- Chicken 3 (white) -->
+                <ellipse cx="460" cy="758" rx="8" ry="6" fill="#F5F0E8"/>
+                <circle cx="466" cy="753" r="4" fill="#F5F0E8"/>
+                <path d="M 470 753 L 474 754 L 470 755 Z" fill="#D96B5A"/>
+                <path d="M 455 761 L 458 765 L 462 761" stroke="#D4C8B8" stroke-width="1" fill="none"/>
+                <path d="M 463 761 L 466 765 L 470 761" stroke="#D4C8B8" stroke-width="1" fill="none"/>
+                
+                <!-- Chicken 4 -->
+                <ellipse cx="1100" cy="745" rx="9" ry="7" fill="#C49070"/>
+                <circle cx="1107" cy="740" r="4.5" fill="#C49070"/>
+                <path d="M 1112 740 L 1116 741 L 1112 742 Z" fill="#D96B5A"/>
+                <path d="M 1095 750 L 1098 754 L 1102 750" stroke="#A07050" stroke-width="1.2" fill="none"/>
+                <path d="M 1104 750 L 1107 754 L 1111 750" stroke="#A07050" stroke-width="1.2" fill="none"/>
+                
+                <!-- Chicken 5 (rooster with comb) -->
+                <ellipse cx="1160" cy="750" rx="10" ry="7" fill="#8B5030"/>
+                <circle cx="1168" cy="744" r="5" fill="#8B5030"/>
+                <path d="M 1173 744 L 1178 745 L 1173 746 Z" fill="#D96B5A"/>
+                <!-- Comb -->
+                <path d="M 1165 740 Q 1167 735 1169 740 Q 1171 735 1173 740" fill="#D96B5A"/>
+                <path d="M 1153 755 L 1156 760 L 1160 755" stroke="#6B4020" stroke-width="1.2" fill="none"/>
+                <path d="M 1163 755 L 1166 760 L 1170 755" stroke="#6B4020" stroke-width="1.2" fill="none"/>
+                <!-- Tail feathers -->
+                <path d="M 1150 748 Q 1145 740 1148 735" stroke="#6B4020" stroke-width="1.5" fill="none"/>
+                <path d="M 1152 750 Q 1148 743 1150 738" stroke="#6B4020" stroke-width="1.5" fill="none"/>
+            </g>
+            
+            <!-- Palm trees -->
+            <g>
+                <!-- Tree 1 -->
+                <rect x="1280" y="680" width="6" height="80" fill="#8B6040" rx="2"/>
+                <g fill="#6B8E4E">
+                    <path d="M 1283 680 Q 1260 660 1250 670 Q 1265 675 1283 680 Z"/>
+                    <path d="M 1283 680 Q 1270 655 1275 650 Q 1280 665 1283 680 Z"/>
+                    <path d="M 1283 680 Q 1290 655 1295 650 Q 1290 665 1283 680 Z"/>
+                    <path d="M 1283 680 Q 1305 660 1315 670 Q 1300 675 1283 680 Z"/>
+                    <path d="M 1283 680 Q 1275 665 1265 665 Q 1275 672 1283 680 Z"/>
+                </g>
+                
+                <!-- Tree 2 -->
+                <rect x="60" y="700" width="5" height="60" fill="#8B6040" rx="2"/>
+                <g fill="#6B8E4E">
+                    <path d="M 62 700 Q 45 685 38 692 Q 50 695 62 700 Z"/>
+                    <path d="M 62 700 Q 52 680 56 676 Q 60 688 62 700 Z"/>
+                    <path d="M 62 700 Q 68 680 72 676 Q 68 688 62 700 Z"/>
+                    <path d="M 62 700 Q 80 685 88 692 Q 75 695 62 700 Z"/>
+                </g>
+            </g>
+            
+            <!-- Flowers in foreground -->
+            <g>
+                <circle cx="200" cy="820" r="3" fill="#FF9E8A"/>
+                <circle cx="215" cy="825" r="2.5" fill="#FFB8A0"/>
+                <circle cx="230" cy="818" r="3" fill="#FF9E8A"/>
+                <circle cx="500" cy="830" r="2.5" fill="#E8A0BF"/>
+                <circle cx="520" cy="835" r="3" fill="#FFB8A0"/>
+                <circle cx="800" cy="825" r="3" fill="#FF9E8A"/>
+                <circle cx="820" cy="830" r="2.5" fill="#E8A0BF"/>
+                <circle cx="1200" cy="820" r="3" fill="#FFB8A0"/>
+                <circle cx="1220" cy="825" r="2.5" fill="#FF9E8A"/>
+            </g>
+            
+            <!-- Grass blades in foreground -->
+            <g stroke="#8FA860" stroke-width="1.5" fill="none" opacity="0.6">
+                <path d="M 100 850 Q 102 840 100 830"/>
+                <path d="M 105 850 Q 108 838 106 828"/>
+                <path d="M 300 845 Q 302 835 300 825"/>
+                <path d="M 305 845 Q 308 833 306 823"/>
+                <path d="M 700 850 Q 702 840 700 830"/>
+                <path d="M 705 850 Q 708 838 706 828"/>
+                <path d="M 1000 845 Q 1002 835 1000 825"/>
+                <path d="M 1005 845 Q 1008 833 1006 823"/>
+                <path d="M 1300 850 Q 1302 840 1300 830"/>
+                <path d="M 1305 850 Q 1308 838 1306 828"/>
+            </g>
+        </svg>
+    </div>
+
     <div class="container">
         <!-- Greeting Section -->
         <div class="greeting-card">
@@ -557,7 +868,7 @@
             <span>📢 Advertisement Space</span>
         </div>
 
-        <!-- Tab Instruction (WHITE CARD) -->
+        <!-- Tab Instruction -->
         <div class="tab-instruction">
             <p data-i18n="chooseTypeTitle">Choose what type of medicine/vitamin you use</p>
             <span data-i18n="chooseTypeSub">(Powder or Liquid)</span>
@@ -836,9 +1147,9 @@
                 chooseTypeTitle: "ជ្រើសរើសប្រភេទថ្នាំ ឬវីតាមីនដែលអ្នកប្រើ",
                 chooseTypeSub: "(ម្សៅ ឬ ទឹក)",
                 greeting: "សួស្តី កសិករ! 👋",
-                greetingSub: "គណនាកម្រិតថ្នាំសម្រាប់ហ្វូងមាន់",
-                tabPowder: "ម្សៅ",
-                tabLiquid: "ទឹក",
+                greetingSub: "គណនាកម្រិតថ្នាំសម្រាប់មាន់",
+                tabPowder: "ប្រភេទម្សៅ",
+                tabLiquid: "ប្រភេទទឹក",
                 flockInfo: "ព័ត៌មានហ្វូងមាន់",
                 birdCount: "ចំនួនមាន់",
                 birdCountPh: "១០០០",
