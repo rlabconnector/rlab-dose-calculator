@@ -1,4 +1,23 @@
-<!DOCTYPE html>
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+
+                .card.hidden {
+    display: none !important;
+}
+
+
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
 <html lang="km">
 <head>
     <meta charset="UTF-8">
@@ -37,21 +56,14 @@
             background: #FFE8D6;
         }
 
-        /* ===== Illustrated Background ===== */
         .bg-illustration {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             z-index: -1;
             overflow: hidden;
         }
-
-        .bg-illustration svg {
-            width: 100%;
-            height: 100%;
-        }
+        .bg-illustration svg { width: 100%; height: 100%; }
 
         html[lang="km"] body { font-family: 'Siemreap', 'Inter', serif; }
 
@@ -62,439 +74,254 @@
             z-index: 1;
         }
 
-        /* ===== Title Section ===== */
-        .title-section {
-            text-align: center;
-            margin: 24px 0 16px 0;
-        }
+        .title-section { text-align: center; margin: 24px 0 16px 0; }
+        .main-title { font-size: 32px; font-weight: 800; color: var(--text); margin-bottom: 4px; letter-spacing: -0.5px; line-height: 1.1; }
+        .sub-title { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
 
-        .main-title {
-            font-size: 32px;
-            font-weight: 800;
-            color: var(--text);
-            margin-bottom: 4px;
-            letter-spacing: -0.5px;
-            line-height: 1.1;
-        }
-
-        .sub-title {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-secondary);
-        }
-
-        /* ===== Ad Banner ===== */
         .ad-banner {
-            width: 100%;
-            height: 100px;
+            width: 100%; height: 100px;
             background: linear-gradient(135deg, var(--accent-light) 0%, #FFF 100%);
-            border-radius: 16px;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent);
-            font-size: 13px;
-            font-weight: 500;
+            border-radius: 16px; margin-bottom: 16px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent); font-size: 13px; font-weight: 500;
             border: 1px dashed var(--accent);
-            overflow: hidden;
-            position: relative;
         }
 
-        .ad-banner img {
-            width: 100%; height: 100%;
-            object-fit: cover; border-radius: 16px;
-        }
-
-        /* ===== Greeting Section ===== */
         .greeting-card {
             background: var(--card);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border-radius: 20px;
-            padding: 24px;
-            margin-bottom: 16px;
+            border-radius: 20px; padding: 24px; margin-bottom: 16px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.06);
             border: 1px solid rgba(255,255,255,0.5);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 16px;
         }
-
         .greeting-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-
         .date-circle {
-            width: 64px; height: 64px;
-            border-radius: 50%;
+            width: 64px; height: 64px; border-radius: 50%;
             border: 2px solid var(--border);
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
             background: rgba(255,255,255,0.8);
         }
-
         .date-day { font-size: 22px; font-weight: 800; line-height: 1; }
         .date-month { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
-
-        .greeting-text h2 {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .greeting-text p {
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
-
+        .greeting-text h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+        .greeting-text p { font-size: 13px; color: var(--text-secondary); }
         .greeting-right { display: flex; gap: 8px; }
-
-        .lang-toggle {
-            display: flex;
-            background: rgba(245, 245, 247, 0.8);
-            border-radius: 12px;
-            padding: 4px;
-            gap: 2px;
-        }
-
+        .lang-toggle { display: flex; background: rgba(245, 245, 247, 0.8); border-radius: 12px; padding: 4px; gap: 2px; }
         .lang-btn {
-            padding: 8px 14px;
-            border: none; border-radius: 10px;
-            background: transparent;
-            color: var(--text-secondary);
-            font-size: 13px; font-weight: 600;
-            cursor: pointer; transition: all 0.2s;
-            font-family: inherit;
+            padding: 8px 14px; border: none; border-radius: 10px;
+            background: transparent; color: var(--text-secondary);
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            transition: all 0.2s; font-family: inherit;
         }
+        .lang-btn.active { background: var(--text); color: white; }
 
-        .lang-btn.active {
-            background: var(--text);
-            color: white;
-        }
-
-        /* ===== Tab Instruction ===== */
         .tab-instruction {
             background: var(--card);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border-radius: 16px;
-            padding: 16px 20px;
-            margin-bottom: 12px;
-            text-align: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border-radius: 16px; padding: 16px 20px; margin-bottom: 12px;
+            text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
             border: 1px solid rgba(255,255,255,0.5);
         }
+        .tab-instruction p { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+        .tab-instruction span { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
 
-        .tab-instruction p {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 4px;
-        }
-
-        .tab-instruction span {
-            font-size: 13px;
-            color: var(--text-secondary);
-            font-weight: 500;
-        }
-
-        /* ===== Tab Selector ===== */
         .tab-selector {
-            display: flex;
-            background: rgba(245, 245, 247, 0.7);
-            backdrop-filter: blur(10px);
-            border-radius: 14px;
-            padding: 5px;
-            margin-bottom: 16px;
-            gap: 4px;
+            display: flex; background: rgba(245, 245, 247, 0.7);
+            backdrop-filter: blur(10px); border-radius: 14px;
+            padding: 5px; margin-bottom: 16px; gap: 4px;
             border: 1px solid rgba(255,255,255,0.4);
         }
-
         .tab-btn {
-            flex: 1;
-            padding: 12px 16px;
-            border: none;
-            border-radius: 10px;
-            background: transparent;
-            color: var(--text-secondary);
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s;
-            font-family: inherit;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+            flex: 1; padding: 12px 16px; border: none; border-radius: 10px;
+            background: transparent; color: var(--text-secondary);
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            transition: all 0.25s; font-family: inherit;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
         }
-
-        .tab-btn.active {
-            background: var(--card);
-            color: var(--text);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-
+        .tab-btn.active { background: var(--card); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
         .tab-icon { font-size: 16px; }
 
-        /* ===== Cards ===== */
         .card {
             background: var(--card);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border-radius: 20px;
-            padding: 20px;
-            margin-bottom: 16px;
+            border-radius: 20px; padding: 20px; margin-bottom: 16px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.06);
             border: 1px solid rgba(255,255,255,0.5);
         }
-
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
+        
+        /* FIX: Added this to actually hide the card when .hidden is applied */
+        .card.hidden {
+            display: none !important;
         }
 
-        .card-title {
-            font-size: 15px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
         .card-icon {
-            width: 28px; height: 28px;
-            border-radius: 8px;
-            background: var(--accent-light);
-            color: var(--accent);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 14px;
+            width: 28px; height: 28px; border-radius: 8px;
+            background: var(--accent-light); color: var(--accent);
+            display: flex; align-items: center; justify-content: center; font-size: 14px;
         }
 
-        /* ===== Form Elements ===== */
         .form-group { margin-bottom: 14px; }
         .form-group:last-child { margin-bottom: 0; }
-
         .form-label {
-            display: block;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-secondary);
-            margin-bottom: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
+            display: block; font-size: 12px; font-weight: 600;
+            color: var(--text-secondary); margin-bottom: 6px;
+            text-transform: uppercase; letter-spacing: 0.3px;
         }
-
         .form-hint {
-            font-size: 11px;
-            color: var(--text-tertiary);
-            font-weight: 400;
-            text-transform: none;
-            letter-spacing: 0;
-            margin-left: 4px;
+            font-size: 11px; color: var(--text-tertiary);
+            font-weight: 400; text-transform: none;
+            letter-spacing: 0; margin-left: 4px;
         }
 
         input[type="number"], select {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1.5px solid var(--border);
-            border-radius: 12px;
-            font-size: 15px;
-            background: rgba(245, 245, 247, 0.6);
-            color: var(--text);
-            font-family: inherit;
-            font-weight: 500;
-            appearance: none;
-            -webkit-appearance: none;
-            -moz-appearance: none;
+            width: 100%; padding: 12px 14px;
+            border: 1.5px solid var(--border); border-radius: 12px;
+            font-size: 15px; background: rgba(245, 245, 247, 0.6);
+            color: var(--text); font-family: inherit; font-weight: 500;
+            appearance: none; -webkit-appearance: none; -moz-appearance: none;
             transition: all 0.2s;
         }
-
         input[type="number"]:focus, select:focus {
-            outline: none;
-            border-color: var(--accent);
+            outline: none; border-color: var(--accent);
             background: rgba(255,255,255,0.9);
             box-shadow: 0 0 0 3px var(--accent-light);
         }
-
         select {
             background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3e%3cpath fill='%238E8E93' d='M6 8L0 0h12z'/%3e%3c/svg%3e");
-            background-repeat: no-repeat;
-            background-position: right 14px center;
-            padding-right: 36px;
-            cursor: pointer;
+            background-repeat: no-repeat; background-position: right 14px center;
+            padding-right: 36px; cursor: pointer;
         }
 
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
         .form-group.hidden {
-            max-height: 0;
-            overflow: hidden;
-            opacity: 0;
-            margin-bottom: 0;
+            max-height: 0; overflow: hidden; opacity: 0; margin-bottom: 0;
             transition: max-height 0.3s ease, opacity 0.25s ease, margin 0.3s ease;
         }
+        .form-group:not(.hidden) { max-height: 200px; opacity: 1; }
 
-        .form-group:not(.hidden) {
-            max-height: 200px;
-            opacity: 1;
-        }
-
-        /* ===== Buttons ===== */
-        .button-group {
+        /* ===== Dose Rate Option Section ===== */
+        .dose-option-section {
             display: grid;
-            grid-template-columns: 2fr 1fr;
+            grid-template-columns: 1fr 1fr;
             gap: 10px;
-            margin-top: 8px;
+            margin-bottom: 14px;
         }
 
-        .button {
-            padding: 14px 20px;
-            background: var(--accent);
-            color: white;
-            border: none;
+        .dose-option {
+            background: rgba(245, 245, 247, 0.6);
+            border: 2px solid var(--border);
             border-radius: 14px;
-            font-size: 15px;
-            font-weight: 700;
+            padding: 14px 12px;
             cursor: pointer;
-            transition: all 0.2s;
-            font-family: inherit;
+            transition: all 0.25s;
+            text-align: center;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 8px;
+            gap: 6px;
+            user-select: none;
+            position: relative;
+        }
+
+        .dose-option:hover {
+            background: rgba(244, 228, 224, 0.4);
+            border-color: rgba(217, 107, 90, 0.3);
+        }
+
+        .dose-option.active {
+            background: linear-gradient(135deg, var(--accent-light) 0%, rgba(255,255,255,0.8) 100%);
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(217, 107, 90, 0.15);
+        }
+
+        .dose-option-icon { font-size: 24px; line-height: 1; }
+        .dose-option-label { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.2; }
+        .dose-option-unit {
+            font-size: 11px; font-weight: 600; color: var(--accent);
+            background: rgba(217, 107, 90, 0.1);
+            padding: 2px 8px; border-radius: 10px;
+        }
+        .dose-option.active .dose-option-unit { background: var(--accent); color: white; }
+
+        .dose-option-check {
+            position: absolute; top: 8px; right: 8px;
+            width: 20px; height: 20px; border-radius: 50%;
+            background: var(--accent); color: white;
+            display: none; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 700;
+        }
+        .dose-option.active .dose-option-check { display: flex; }
+
+        .button-group { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 8px; }
+        .button {
+            padding: 14px 20px; background: var(--accent); color: white;
+            border: none; border-radius: 14px; font-size: 15px; font-weight: 700;
+            cursor: pointer; transition: all 0.2s; font-family: inherit;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
             box-shadow: 0 4px 12px rgba(217, 107, 90, 0.3);
         }
-
-        .button:active {
-            transform: scale(0.97);
-            background: var(--accent-dark);
-        }
-
+        .button:active { transform: scale(0.97); background: var(--accent-dark); }
         .button-secondary {
-            background: var(--card);
-            color: var(--text);
+            background: var(--card); color: var(--text);
             border: 1.5px solid var(--border);
             box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
+        .button-secondary:active { background: rgba(245, 245, 247, 0.9); }
 
-        .button-secondary:active {
-            background: rgba(245, 245, 247, 0.9);
-        }
-
-        /* ===== Results ===== */
         .results { display: none; }
         .results.show { display: block; }
-
-        .results-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
+        .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
         .result-card {
-            background: rgba(245, 245, 247, 0.7);
-            border-radius: 16px;
-            padding: 16px;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
+            background: rgba(245, 245, 247, 0.7); border-radius: 16px;
+            padding: 16px; position: relative; overflow: hidden; transition: all 0.3s ease;
         }
-
         .result-card.primary {
             background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-            color: white;
-            grid-column: 1 / -1;
+            color: white; grid-column: 1 / -1;
         }
-
         .result-card.primary .result-label { color: rgba(255,255,255,0.85); }
         .result-card.primary .result-value { color: white; font-size: 28px; }
-
         .result-label {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
+            font-size: 11px; font-weight: 600; color: var(--text-secondary);
+            text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;
         }
-
         .result-value {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--accent);
-            line-height: 1.1;
-            transition: all 0.3s ease;
+            font-size: 22px; font-weight: 800; color: var(--accent);
+            line-height: 1.1; transition: all 0.3s ease;
         }
-
         .result-value.updating { animation: pulseResult 0.5s ease; }
-
         @keyframes pulseResult {
             0% { transform: scale(1); }
             30% { transform: scale(1.08); opacity: 0.7; }
             100% { transform: scale(1); opacity: 1; }
         }
-
-        .result-unit {
-            font-size: 13px;
-            font-weight: 500;
-            opacity: 0.7;
-            margin-left: 2px;
-        }
-
-        .progress-ring {
-            position: absolute;
-            top: 12px; right: 12px;
-            width: 44px; height: 44px;
-        }
-
+        .result-unit { font-size: 13px; font-weight: 500; opacity: 0.7; margin-left: 2px; }
+        .progress-ring { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; }
         .progress-ring svg { transform: rotate(-90deg); }
         .progress-ring circle { fill: none; stroke-width: 4; }
         .progress-ring .bg { stroke: rgba(255,255,255,0.2); }
-        .progress-ring .fg {
-            stroke: white;
-            stroke-linecap: round;
-            transition: stroke-dashoffset 0.5s ease;
-        }
+        .progress-ring .fg { stroke: white; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
 
         .warning {
             background: linear-gradient(135deg, #FFF8E1 0%, #FFF3CD 100%);
-            border-left: 4px solid var(--warning);
-            border-radius: 12px;
-            padding: 14px 16px;
-            font-size: 12px;
-            color: #856404;
-            line-height: 1.6;
+            border-left: 4px solid var(--warning); border-radius: 12px;
+            padding: 14px 16px; font-size: 12px; color: #856404; line-height: 1.6;
         }
-
-        .warning strong {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 13px;
-            color: #6B4E00;
-        }
+        .warning strong { display: block; margin-bottom: 6px; font-size: 13px; color: #6B4E00; }
 
         .recalc-indicator {
-            display: none;
-            font-size: 12px;
-            color: var(--accent);
-            text-align: center;
-            margin: 12px 0;
-            font-weight: 600;
+            display: none; font-size: 12px; color: var(--accent);
+            text-align: center; margin: 12px 0; font-weight: 600;
         }
-
-        .recalc-indicator.show {
-            display: block;
-            animation: fadeInOut 1.5s ease;
-        }
-
+        .recalc-indicator.show { display: block; animation: fadeInOut 1.5s ease; }
         @keyframes fadeInOut {
             0% { opacity: 0; transform: translateY(-5px); }
             20% { opacity: 1; transform: translateY(0); }
@@ -502,59 +329,31 @@
             100% { opacity: 0; }
         }
 
-        .social-bar {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin: 20px 0;
-        }
-
+        .social-bar { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
         .social-icon {
-            width: 40px; height: 40px;
-            border-radius: 12px;
-            background: var(--card);
-            backdrop-filter: blur(10px);
+            width: 40px; height: 40px; border-radius: 12px;
+            background: var(--card); backdrop-filter: blur(10px);
             display: flex; align-items: center; justify-content: center;
-            text-decoration: none;
-            color: var(--text);
-            transition: all 0.2s;
+            text-decoration: none; color: var(--text); transition: all 0.2s;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
             border: 1px solid rgba(255,255,255,0.5);
         }
-
         .social-icon:hover, .social-icon:active {
-            background: var(--accent);
-            color: white;
-            transform: translateY(-2px);
+            background: var(--accent); color: white; transform: translateY(-2px);
         }
-
         .social-icon svg { width: 18px; height: 18px; fill: currentColor; }
 
         .footer {
-            text-align: center;
-            padding: 20px 16px;
-            font-size: 12px;
-            color: var(--text-secondary);
-            line-height: 1.6;
-            background: var(--card);
-            backdrop-filter: blur(20px);
-            border-radius: 16px;
-            margin-top: 16px;
+            text-align: center; padding: 20px 16px; font-size: 12px;
+            color: var(--text-secondary); line-height: 1.6;
+            background: var(--card); backdrop-filter: blur(20px);
+            border-radius: 16px; margin-top: 16px;
             border: 1px solid rgba(255,255,255,0.5);
         }
-
         .footer-credit { font-weight: 600; color: var(--text); }
         .footer-powered { margin-top: 4px; font-size: 11px; opacity: 0.7; }
-        .footer-heart {
-            color: var(--accent);
-            display: inline-block;
-            animation: heartbeat 1.5s ease infinite;
-        }
-
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
+        .footer-heart { color: var(--accent); display: inline-block; animation: heartbeat 1.5s ease infinite; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
 
         @media (max-width: 480px) {
             .greeting-card { padding: 18px; }
@@ -564,15 +363,14 @@
             .button-group { grid-template-columns: 1fr; }
             .main-title { font-size: 26px; }
             .tab-instruction p { font-size: 14px; }
+            .dose-option-label { font-size: 12px; }
         }
     </style>
 </head>
 <body>
-    <!-- ===== Illustrated Background ===== -->
     <div class="bg-illustration">
         <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
-                <!-- Sky gradient -->
                 <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" style="stop-color:#FFD4A8;stop-opacity:1" />
                     <stop offset="30%" style="stop-color:#FFB88C;stop-opacity:1" />
@@ -580,58 +378,37 @@
                     <stop offset="85%" style="stop-color:#E8A0BF;stop-opacity:1" />
                     <stop offset="100%" style="stop-color:#C9A0DC;stop-opacity:1" />
                 </linearGradient>
-                
-                <!-- Sun glow -->
                 <radialGradient id="sunGlow" cx="50%" cy="40%" r="30%">
                     <stop offset="0%" style="stop-color:#FFF5E0;stop-opacity:1" />
                     <stop offset="40%" style="stop-color:#FFE4B5;stop-opacity:0.8" />
                     <stop offset="100%" style="stop-color:#FFD4A8;stop-opacity:0" />
                 </radialGradient>
-                
-                <!-- Water gradient -->
                 <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" style="stop-color:#FFD4B8;stop-opacity:0.8" />
                     <stop offset="50%" style="stop-color:#FFB8A0;stop-opacity:0.6" />
                     <stop offset="100%" style="stop-color:#E8A0BF;stop-opacity:0.4" />
                 </linearGradient>
-                
-                <!-- Hill gradients -->
                 <linearGradient id="hillFar" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" style="stop-color:#B8A0C8;stop-opacity:1" />
                     <stop offset="100%" style="stop-color:#9B8BB4;stop-opacity:1" />
                 </linearGradient>
-                
                 <linearGradient id="hillMid" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" style="stop-color:#D4A88C;stop-opacity:1" />
                     <stop offset="100%" style="stop-color:#C49070;stop-opacity:1" />
                 </linearGradient>
-                
                 <linearGradient id="hillNear" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" style="stop-color:#E8C8A0;stop-opacity:1" />
                     <stop offset="100%" style="stop-color:#D4A878;stop-opacity:1" />
                 </linearGradient>
-                
                 <linearGradient id="fieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" style="stop-color:#C8D8A0;stop-opacity:1" />
                     <stop offset="100%" style="stop-color:#A8C078;stop-opacity:1" />
                 </linearGradient>
-                
-                <!-- Cloud filter -->
-                <filter id="cloudBlur">
-                    <feGaussianBlur stdDeviation="8"/>
-                </filter>
+                <filter id="cloudBlur"><feGaussianBlur stdDeviation="8"/></filter>
             </defs>
-            
-            <!-- Sky -->
             <rect width="1440" height="900" fill="url(#skyGrad)"/>
-            
-            <!-- Sun glow -->
             <circle cx="720" cy="320" r="400" fill="url(#sunGlow)"/>
-            
-            <!-- Sun -->
             <circle cx="720" cy="340" r="60" fill="#FFF5E0" opacity="0.9"/>
-            
-            <!-- Clouds -->
             <g filter="url(#cloudBlur)" opacity="0.6">
                 <ellipse cx="200" cy="150" rx="120" ry="30" fill="#FFF5E0"/>
                 <ellipse cx="250" cy="140" rx="80" ry="25" fill="#FFF5E0"/>
@@ -640,8 +417,6 @@
                 <ellipse cx="600" cy="120" rx="100" ry="22" fill="#FFF0E0"/>
                 <ellipse cx="900" cy="200" rx="130" ry="30" fill="#FFDCC0"/>
             </g>
-            
-            <!-- Flying birds -->
             <g fill="none" stroke="#8B7355" stroke-width="2" stroke-linecap="round" opacity="0.5">
                 <path d="M 300 200 Q 305 195 310 200 Q 315 195 320 200"/>
                 <path d="M 340 180 Q 345 175 350 180 Q 355 175 360 180"/>
@@ -649,38 +424,24 @@
                 <path d="M 1090 200 Q 1095 195 1100 200 Q 1105 195 1110 200"/>
                 <path d="M 1120 230 Q 1125 225 1130 230 Q 1135 225 1140 230"/>
             </g>
-            
-            <!-- Far mountains (purple) -->
             <path d="M 0 450 L 150 380 L 280 420 L 400 350 L 520 400 L 650 320 L 780 380 L 900 340 L 1020 390 L 1150 330 L 1280 400 L 1400 360 L 1440 380 L 1440 500 L 0 500 Z" fill="url(#hillFar)" opacity="0.7"/>
-            
-            <!-- Angkor Wat Temple silhouette (far) -->
             <g opacity="0.5" fill="#8B7BA8">
-                <!-- Main temple structure -->
                 <rect x="620" y="380" width="200" height="60"/>
-                <!-- Central tower -->
                 <path d="M 700 380 L 720 320 L 740 380 Z"/>
                 <rect x="710" y="340" width="20" height="40"/>
                 <path d="M 715 340 L 720 310 L 725 340 Z"/>
-                <!-- Left towers -->
                 <path d="M 640 380 L 655 340 L 670 380 Z"/>
                 <rect x="650" y="355" width="10" height="25"/>
                 <path d="M 653 355 L 655 335 L 657 355 Z"/>
-                <!-- Right towers -->
                 <path d="M 770 380 L 785 340 L 800 380 Z"/>
                 <rect x="780" y="355" width="10" height="25"/>
                 <path d="M 783 355 L 785 335 L 787 355 Z"/>
-                <!-- Outer towers -->
                 <path d="M 625 380 L 635 360 L 645 380 Z"/>
                 <path d="M 795 380 L 805 360 L 815 380 Z"/>
-                <!-- Base platform -->
                 <rect x="610" y="435" width="220" height="10"/>
                 <rect x="600" y="440" width="240" height="8"/>
             </g>
-            
-            <!-- Mid mountains (orange-brown) -->
             <path d="M 0 520 L 100 480 L 220 510 L 350 460 L 480 500 L 600 450 L 750 490 L 880 440 L 1000 480 L 1120 450 L 1250 490 L 1380 460 L 1440 480 L 1440 580 L 0 580 Z" fill="url(#hillMid)" opacity="0.8"/>
-            
-            <!-- Small temple (mid) -->
             <g opacity="0.6" fill="#A07850">
                 <rect x="180" y="470" width="80" height="30"/>
                 <path d="M 200 470 L 220 440 L 240 470 Z"/>
@@ -688,14 +449,8 @@
                 <path d="M 218 450 L 220 435 L 222 450 Z"/>
                 <rect x="170" y="495" width="100" height="8"/>
             </g>
-            
-            <!-- Near hills (warm orange) -->
             <path d="M 0 600 L 150 560 L 300 590 L 450 550 L 600 580 L 750 540 L 900 570 L 1050 550 L 1200 580 L 1350 560 L 1440 580 L 1440 680 L 0 680 Z" fill="url(#hillNear)"/>
-            
-            <!-- Rice fields / Green fields -->
             <path d="M 0 650 Q 200 620 400 640 Q 600 660 800 630 Q 1000 600 1200 640 Q 1350 660 1440 640 L 1440 750 L 0 750 Z" fill="url(#fieldGrad)" opacity="0.9"/>
-            
-            <!-- Field rows (rice paddies) -->
             <g stroke="#8FA860" stroke-width="1" opacity="0.4">
                 <path d="M 50 670 Q 200 660 350 670" fill="none"/>
                 <path d="M 100 685 Q 250 675 400 685" fill="none"/>
@@ -706,11 +461,7 @@
                 <path d="M 950 650 Q 1100 640 1250 650" fill="none"/>
                 <path d="M 1000 665 Q 1150 655 1300 665" fill="none"/>
             </g>
-            
-            <!-- River / Water -->
             <path d="M 400 720 Q 500 700 600 720 Q 700 740 800 720 Q 900 700 1000 720 Q 1050 730 1100 720 L 1100 780 Q 1000 790 900 780 Q 800 770 700 780 Q 600 790 500 780 Q 450 770 400 780 Z" fill="url(#waterGrad)" opacity="0.7"/>
-            
-            <!-- Water ripples -->
             <g stroke="#FFF" stroke-width="1" opacity="0.3" fill="none">
                 <path d="M 500 735 Q 550 730 600 735"/>
                 <path d="M 650 740 Q 700 735 750 740"/>
@@ -718,76 +469,49 @@
                 <path d="M 550 750 Q 620 745 690 750"/>
                 <path d="M 750 755 Q 820 750 890 755"/>
             </g>
-            
-            <!-- Foreground ground -->
             <path d="M 0 750 Q 300 730 600 750 Q 900 770 1200 740 Q 1350 730 1440 750 L 1440 900 L 0 900 Z" fill="#D4B896"/>
-            
-            <!-- Foreground grass texture -->
             <path d="M 0 780 Q 200 760 400 780 Q 600 800 800 770 Q 1000 750 1200 780 Q 1350 790 1440 770 L 1440 900 L 0 900 Z" fill="#B8A078" opacity="0.5"/>
-            
-            <!-- Chicken Farm Buildings -->
             <g opacity="0.85">
-                <!-- Main barn -->
                 <rect x="100" y="700" width="120" height="60" fill="#C49070"/>
                 <path d="M 90 700 L 160 660 L 230 700 Z" fill="#A07050"/>
                 <rect x="130" y="720" width="25" height="40" fill="#8B6040"/>
                 <rect x="170" y="715" width="20" height="15" fill="#FFE8C0" opacity="0.7"/>
-                
-                <!-- Small shed -->
                 <rect x="240" y="720" width="60" height="40" fill="#B88060"/>
                 <path d="M 235 720 L 270 700 L 305 720 Z" fill="#906040"/>
-                
-                <!-- Silo -->
                 <rect x="320" y="690" width="30" height="70" fill="#D4A878" rx="5"/>
                 <path d="M 315 690 L 335 675 L 355 690 Z" fill="#B88060"/>
             </g>
-            
-            <!-- Chickens -->
             <g fill="#8B6040">
-                <!-- Chicken 1 -->
                 <ellipse cx="380" cy="755" rx="8" ry="6"/>
                 <circle cx="386" cy="750" r="4"/>
                 <path d="M 390 750 L 394 751 L 390 752 Z" fill="#D96B5A"/>
                 <path d="M 375 758 L 378 762 L 382 758" stroke="#8B6040" stroke-width="1" fill="none"/>
                 <path d="M 383 758 L 386 762 L 390 758" stroke="#8B6040" stroke-width="1" fill="none"/>
-                
-                <!-- Chicken 2 -->
                 <ellipse cx="420" cy="760" rx="7" ry="5" fill="#A07050"/>
                 <circle cx="425" cy="756" r="3.5" fill="#A07050"/>
                 <path d="M 429 756 L 432 757 L 429 758 Z" fill="#D96B5A"/>
                 <path d="M 416 763 L 418 766 L 421 763" stroke="#A07050" stroke-width="1" fill="none"/>
                 <path d="M 423 763 L 425 766 L 428 763" stroke="#A07050" stroke-width="1" fill="none"/>
-                
-                <!-- Chicken 3 (white) -->
                 <ellipse cx="460" cy="758" rx="8" ry="6" fill="#F5F0E8"/>
                 <circle cx="466" cy="753" r="4" fill="#F5F0E8"/>
                 <path d="M 470 753 L 474 754 L 470 755 Z" fill="#D96B5A"/>
                 <path d="M 455 761 L 458 765 L 462 761" stroke="#D4C8B8" stroke-width="1" fill="none"/>
                 <path d="M 463 761 L 466 765 L 470 761" stroke="#D4C8B8" stroke-width="1" fill="none"/>
-                
-                <!-- Chicken 4 -->
                 <ellipse cx="1100" cy="745" rx="9" ry="7" fill="#C49070"/>
                 <circle cx="1107" cy="740" r="4.5" fill="#C49070"/>
                 <path d="M 1112 740 L 1116 741 L 1112 742 Z" fill="#D96B5A"/>
                 <path d="M 1095 750 L 1098 754 L 1102 750" stroke="#A07050" stroke-width="1.2" fill="none"/>
                 <path d="M 1104 750 L 1107 754 L 1111 750" stroke="#A07050" stroke-width="1.2" fill="none"/>
-                
-                <!-- Chicken 5 (rooster with comb) -->
                 <ellipse cx="1160" cy="750" rx="10" ry="7" fill="#8B5030"/>
                 <circle cx="1168" cy="744" r="5" fill="#8B5030"/>
                 <path d="M 1173 744 L 1178 745 L 1173 746 Z" fill="#D96B5A"/>
-                <!-- Comb -->
                 <path d="M 1165 740 Q 1167 735 1169 740 Q 1171 735 1173 740" fill="#D96B5A"/>
                 <path d="M 1153 755 L 1156 760 L 1160 755" stroke="#6B4020" stroke-width="1.2" fill="none"/>
                 <path d="M 1163 755 L 1166 760 L 1170 755" stroke="#6B4020" stroke-width="1.2" fill="none"/>
-                <!-- Tail feathers -->
                 <path d="M 1150 748 Q 1145 740 1148 735" stroke="#6B4020" stroke-width="1.5" fill="none"/>
                 <path d="M 1152 750 Q 1148 743 1150 738" stroke="#6B4020" stroke-width="1.5" fill="none"/>
             </g>
-            
-            <!-- Palm trees -->
             <g>
-                <!-- Tree 1 -->
                 <rect x="1280" y="680" width="6" height="80" fill="#8B6040" rx="2"/>
                 <g fill="#6B8E4E">
                     <path d="M 1283 680 Q 1260 660 1250 670 Q 1265 675 1283 680 Z"/>
@@ -796,8 +520,6 @@
                     <path d="M 1283 680 Q 1305 660 1315 670 Q 1300 675 1283 680 Z"/>
                     <path d="M 1283 680 Q 1275 665 1265 665 Q 1275 672 1283 680 Z"/>
                 </g>
-                
-                <!-- Tree 2 -->
                 <rect x="60" y="700" width="5" height="60" fill="#8B6040" rx="2"/>
                 <g fill="#6B8E4E">
                     <path d="M 62 700 Q 45 685 38 692 Q 50 695 62 700 Z"/>
@@ -806,8 +528,6 @@
                     <path d="M 62 700 Q 80 685 88 692 Q 75 695 62 700 Z"/>
                 </g>
             </g>
-            
-            <!-- Flowers in foreground -->
             <g>
                 <circle cx="200" cy="820" r="3" fill="#FF9E8A"/>
                 <circle cx="215" cy="825" r="2.5" fill="#FFB8A0"/>
@@ -819,8 +539,6 @@
                 <circle cx="1200" cy="820" r="3" fill="#FFB8A0"/>
                 <circle cx="1220" cy="825" r="2.5" fill="#FF9E8A"/>
             </g>
-            
-            <!-- Grass blades in foreground -->
             <g stroke="#8FA860" stroke-width="1.5" fill="none" opacity="0.6">
                 <path d="M 100 850 Q 102 840 100 830"/>
                 <path d="M 105 850 Q 108 838 106 828"/>
@@ -837,7 +555,6 @@
     </div>
 
     <div class="container">
-        <!-- Greeting Section -->
         <div class="greeting-card">
             <div class="greeting-left">
                 <div class="date-circle">
@@ -857,24 +574,18 @@
             </div>
         </div>
 
-        <!-- Title Section -->
         <div class="title-section">
             <h1 class="main-title" data-i18n="mainTitle">Dose Calculator</h1>
             <h3 class="sub-title" data-i18n="subTitle">Mini app create by Roat Ag</h3>
         </div>
 
-        <!-- Ad Banner -->
-        <div class="ad-banner">
-            <span><a href="https://tiktok.com/@roat.ag" target="_blank" rel="noopener"><img src="ads_roatag.png" alt="advertise" loading="lazy" /></a></span>
-        </div>
+        <div class="ad-banner"><span><a href="https://tiktok.com/@roat.ag" target="_blank" rel="noopener"><img src="ads_roatag.png" alt="advertise" loading="lazy" /></a></span></div>
 
-        <!-- Tab Instruction -->
         <div class="tab-instruction">
             <p data-i18n="chooseTypeTitle">Choose what type of medicine/vitamin you use</p>
             <span data-i18n="chooseTypeSub">(Powder or Liquid)</span>
         </div>
 
-        <!-- Tab Selector -->
         <div class="tab-selector">
             <button class="tab-btn active" data-type="powder" onclick="setMedType('powder')">
                 <span class="tab-icon">🧂</span>
@@ -886,7 +597,6 @@
             </button>
         </div>
 
-        <!-- Medication Details Card -->
         <div class="card">
             <div class="card-header">
                 <div class="card-title">
@@ -906,24 +616,37 @@
                 </select>
             </div>
 
+            <div class="form-group" id="doseRateOptionGroup">
+                <label class="form-label">
+                    <span data-i18n="doseRateOption">Dose Rate Option</span>
+                    <span class="form-hint" data-i18n="doseRateOptionHint">(how to calculate)</span>
+                </label>
+                <div class="dose-option-section">
+                    <div class="dose-option active" data-option="drinkingWater" onclick="setDoseRateOption('drinkingWater')">
+                        <span class="dose-option-check">✓</span>
+                        <span class="dose-option-icon">💧</span>
+                        <span class="dose-option-label" data-i18n="optionDrinkingWater">Drinking Water</span>
+                        <span class="dose-option-unit" id="drinkingWaterUnit">g/L</span>
+                    </div>
+                    <div class="dose-option" data-option="bodyWeight" onclick="setDoseRateOption('bodyWeight')">
+                        <span class="dose-option-check">✓</span>
+                        <span class="dose-option-icon">⚖️</span>
+                        <span class="dose-option-label" data-i18n="optionBodyWeight">Body Weight</span>
+                        <span class="dose-option-unit" id="bodyWeightUnit">g/kg</span>
+                    </div>
+                </div>
+            </div>
+
             <div class="form-group">
                 <label class="form-label">
                     <span data-i18n="doseRate">Dose Rate</span>
-                    <span class="form-hint" id="doseRateHint" data-i18n="doseRateHintPowderMedicine">(mg/kg body weight)</span>
+                    <span class="form-hint" id="doseRateHint" data-i18n="doseRateHintPowderMedicineWater">(g/L)</span>
                 </label>
-                <input type="number" id="doseRate" data-placeholder-i18n="doseRatePh" placeholder="e.g., 10" min="0.01" step="0.01">
-            </div>
-
-            <div class="form-group" id="strengthGroup">
-                <label class="form-label">
-                    <span data-i18n="productStrength">Product Strength</span>
-                    <span class="form-hint" id="strengthHint" data-i18n="strengthHintPowder">(% active ingredient)</span>
-                </label>
-                <input type="number" id="productStrength" data-placeholder-i18n="productStrengthPh" placeholder="e.g., 10" min="0.1" step="0.1">
+                <input type="number" id="doseRate" data-placeholder-i18n="doseRatePh" placeholder="e.g., 1" min="0.01" step="0.01">
             </div>
         </div>
 
-        <!-- Flock Info Card -->
+        <!-- Flock Info Section (Will now correctly hide for Vitamins) -->
         <div class="card" id="flockSection">
             <div class="card-header">
                 <div class="card-title">
@@ -931,24 +654,18 @@
                     <span data-i18n="flockInfo">Flock Information</span>
                 </div>
             </div>
-
             <div class="form-row">
                 <div class="form-group">
-                    <label class="form-label">
-                        <span data-i18n="birdCount">Bird Count</span>
-                    </label>
+                    <label class="form-label"><span data-i18n="birdCount">Bird Count</span></label>
                     <input type="number" id="birdCount" data-placeholder-i18n="birdCountPh" placeholder="1000" min="1" step="1">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">
-                        <span data-i18n="bodyWeight">Avg Weight</span>
-                    </label>
+                    <label class="form-label"><span data-i18n="bodyWeight">Avg Weight</span></label>
                     <input type="number" id="bodyWeight" data-placeholder-i18n="bodyWeightPh" placeholder="2.5" min="0.1" step="0.1">
                 </div>
             </div>
         </div>
 
-        <!-- Farm Parameters Card -->
         <div class="card">
             <div class="card-header">
                 <div class="card-title">
@@ -956,7 +673,6 @@
                     <span data-i18n="farmParams">Farm Parameters</span>
                 </div>
             </div>
-
             <div class="form-group">
                 <label class="form-label">
                     <span data-i18n="feedIntake">Daily Feed Intake</span>
@@ -964,18 +680,13 @@
                 </label>
                 <input type="number" id="feedIntake" data-placeholder-i18n="feedIntakePh" placeholder="120" min="0.1" step="0.1">
             </div>
-
             <div class="form-row">
                 <div class="form-group">
-                    <label class="form-label">
-                        <span data-i18n="lightHours">Light Hours</span>
-                    </label>
+                    <label class="form-label"><span data-i18n="lightHours">Light Hours</span></label>
                     <select id="lightHours"></select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">
-                        <span data-i18n="mixerPercent">Mixer %</span>
-                    </label>
+                    <label class="form-label"><span data-i18n="mixerPercent">Mixer %</span></label>
                     <select id="mixerPercent">
                         <option value="1">1%</option>
                         <option value="2" selected>2%</option>
@@ -987,7 +698,6 @@
             </div>
         </div>
 
-        <!-- Action Buttons -->
         <div class="button-group">
             <button class="button" onclick="calculate()">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
@@ -1001,7 +711,6 @@
 
         <div class="recalc-indicator" id="recalcIndicator" data-i18n="recalculated">✓ Recalculated</div>
 
-        <!-- Results -->
         <div class="results" id="results">
             <div class="card" style="padding-bottom: 8px;">
                 <div class="card-header">
@@ -1010,7 +719,6 @@
                         <span data-i18n="resultsTitle">Results</span>
                     </div>
                 </div>
-
                 <div class="results-grid">
                     <div class="result-card primary">
                         <div class="progress-ring">
@@ -1022,18 +730,15 @@
                         <div class="result-label" id="productAmountLabel" data-i18n="productAmountPowder">Product Amount Needed</div>
                         <div class="result-value" id="productAmount">-<span class="result-unit"></span></div>
                     </div>
-
                     <div class="result-card">
                         <div class="result-label" id="solutionWaterLabel" data-i18n="solutionWater">Solution Water (4h)</div>
                         <div class="result-value" id="solutionWater">-<span class="result-unit">L</span></div>
                     </div>
-
                     <div class="result-card">
                         <div class="result-label" id="concentrationLabel" data-i18n="concentrationPowder">Concentration</div>
                         <div class="result-value" id="concentration">-<span class="result-unit"></span></div>
                     </div>
                 </div>
-
                 <div class="warning">
                     <strong data-i18n="warningTitle">⚠️ Important Reminders</strong>
                     <span id="warningText" data-i18n="warningTextPowderMedicine">• Follow your veterinarian's prescription<br>• Check product label instructions<br>• Observe withdrawal periods<br>• Use current live bird count<br>• Solution water calculated for 4 hours</span>
@@ -1041,7 +746,6 @@
             </div>
         </div>
 
-        <!-- Social Bar -->
         <div class="social-bar">
             <a href="https://t.me/rlabconnector" target="_blank" rel="noopener" class="social-icon" title="Telegram" aria-label="Telegram">
                 <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
@@ -1054,11 +758,8 @@
             </a>
         </div>
 
-        <!-- Footer -->
         <footer class="footer">
-            <div class="footer-credit">
-                Created by <strong>Roat Ag</strong> <span class="footer-heart">❤</span> @2026
-            </div>
+            <div class="footer-credit">Created by <strong>Roat Ag</strong> <span class="footer-heart">❤</span> @2026</div>
             <div class="footer-powered">Powered by Qwen AI</div>
         </footer>
     </div>
@@ -1106,18 +807,18 @@
                 productTypeHint: "(medicine or vitamin)",
                 typeMedicine: "Medicine",
                 typeVitamin: "Vitamin",
+                doseRateOption: "Dose Rate Option",
+                doseRateOptionHint: "(how to calculate)",
+                optionDrinkingWater: "Drinking Water",
+                optionBodyWeight: "Body Weight",
                 doseRate: "Dose Rate",
-                doseRateHintPowderMedicine: "(mg/kg body weight)",
-                doseRatePhPowderMedicine: "e.g., 10",
-                doseRateHintPowderVitamin: "(mg per litre of water)",
-                doseRatePhPowderVitamin: "e.g., 200",
-                doseRateHintLiquidMedicine: "(mL per litre of water)",
-                doseRatePhLiquidMedicine: "e.g., 2",
-                doseRateHintLiquidVitamin: "(mL per litre of water)",
-                doseRatePhLiquidVitamin: "e.g., 2",
-                productStrength: "Product Strength",
-                strengthHintPowder: "(% active ingredient)",
-                productStrengthPh: "e.g., 10",
+                doseRateHintPowderMedicineWater: "(g/L)",
+                doseRateHintPowderMedicineBW: "(g/kg)",
+                doseRateHintPowderVitamin: "(g/L)",
+                doseRateHintLiquidMedicineWater: "(mL/L)",
+                doseRateHintLiquidMedicineBW: "(mL/kg)",
+                doseRateHintLiquidVitamin: "(mL/L)",
+                doseRatePh: "e.g., 1",
                 farmParams: "Farm Parameters",
                 feedIntake: "Daily Feed Intake",
                 feedIntakeHint: "(kg for whole flock)",
@@ -1134,10 +835,10 @@
                 concentrationPowder: "Concentration",
                 concentrationLiquid: "Concentration",
                 warningTitle: "⚠️ Important Reminders",
-                warningTextPowderMedicine: "• Follow your veterinarian's prescription<br>• Check product label instructions<br>• Observe withdrawal periods<br>• Use current live bird count<br>• Powder medicine measured in mg/g<br>• Solution water calculated for 4 hours",
-                warningTextPowderVitamin: "• Follow your veterinarian's prescription<br>• Check product label instructions<br>• Observe withdrawal periods<br>• Powder vitamin dose based on water consumption<br>• Measured in mg/g<br>• Solution water calculated for 4 hours",
-                warningTextLiquidMedicine: "• Follow your veterinarian's prescription<br>• Check product label instructions<br>• Observe withdrawal periods<br>• Liquid medicine dose in mL per litre of water<br>• Solution water calculated for 4 hours",
-                warningTextLiquidVitamin: "• Follow your veterinarian's prescription<br>• Check product label instructions<br>• Observe withdrawal periods<br>• Liquid vitamin dose based on water consumption<br>• Measured in mL/L<br>• Solution water calculated for 4 hours",
+                warningTextPowderMedicine: "• Follow your veterinarian's prescription<br>• Check product label instructions<br>• Observe withdrawal periods<br>• Use current live bird count<br>• Solution water calculated for 4 hours",
+                warningTextPowderVitamin: "• Follow your veterinarian's prescription<br>• Check product label instructions<br>• Observe withdrawal periods<br>• Vitamin dose based on 4-hour water consumption<br>• Solution water calculated for 4 hours",
+                warningTextLiquidMedicine: "• Follow your veterinarian's prescription<br>• Check product label instructions<br>• Observe withdrawal periods<br>• Use current live bird count<br>• Solution water calculated for 4 hours",
+                warningTextLiquidVitamin: "• Follow your veterinarian's prescription<br>• Check product label instructions<br>• Observe withdrawal periods<br>• Vitamin dose based on 4-hour water consumption<br>• Solution water calculated for 4 hours",
                 alertFill: "Please fill in all fields",
                 alertPositive: "All values must be greater than 0"
             },
@@ -1147,9 +848,9 @@
                 chooseTypeTitle: "ជ្រើសរើសប្រភេទថ្នាំ ឬវីតាមីនដែលអ្នកប្រើ",
                 chooseTypeSub: "(ម្សៅ ឬ ទឹក)",
                 greeting: "សួស្តី កសិករ! 👋",
-                greetingSub: "គណនាកម្រិតថ្នាំសម្រាប់មាន់",
-                tabPowder: "ប្រភេទម្សៅ",
-                tabLiquid: "ប្រភេទទឹក",
+                greetingSub: "គណនាកម្រិតថ្នាំសម្រាប់ហ្វូងមាន់",
+                tabPowder: "ម្សៅ",
+                tabLiquid: "ទឹក",
                 flockInfo: "ព័ត៌មានហ្វូងមាន់",
                 birdCount: "ចំនួនមាន់",
                 birdCountPh: "១០០០",
@@ -1160,18 +861,18 @@
                 productTypeHint: "(ថ្នាំ ឬវីតាមីន)",
                 typeMedicine: "ថ្នាំ",
                 typeVitamin: "វីតាមីន",
+                doseRateOption: "ជម្រើសកម្រិតថ្នាំ",
+                doseRateOptionHint: "(វិធីគណនា)",
+                optionDrinkingWater: "ទឹកផឹក",
+                optionBodyWeight: "ទម្ងន់ខ្លួន",
                 doseRate: "កម្រិតថ្នាំ",
-                doseRateHintPowderMedicine: "(មីលីក្រាម/គីឡូក្រាមទម្ងន់)",
-                doseRatePhPowderMedicine: "ឧ. ១០",
-                doseRateHintPowderVitamin: "(មីលីក្រាម/លីត្រទឹក)",
-                doseRatePhPowderVitamin: "ឧ. ២០០",
-                doseRateHintLiquidMedicine: "(មីលីលីត្រ/លីត្រទឹក)",
-                doseRatePhLiquidMedicine: "ឧ. ២",
-                doseRateHintLiquidVitamin: "(មីលីលីត្រ/លីត្រទឹក)",
-                doseRatePhLiquidVitamin: "ឧ. ២",
-                productStrength: "កម្លាំងផលិតផល",
-                strengthHintPowder: "(% សារធាតុសកម្ម)",
-                productStrengthPh: "ឧ. ១០",
+                doseRateHintPowderMedicineWater: "(ក្រាម/លីត្រ)",
+                doseRateHintPowderMedicineBW: "(ក្រាម/គីឡូក្រាម)",
+                doseRateHintPowderVitamin: "(ក្រាម/លីត្រ)",
+                doseRateHintLiquidMedicineWater: "(មីលីលីត្រ/លីត្រ)",
+                doseRateHintLiquidMedicineBW: "(មីលីលីត្រ/គីឡូក្រាម)",
+                doseRateHintLiquidVitamin: "(មីលីលីត្រ/លីត្រ)",
+                doseRatePh: "ឧ. ១",
                 farmParams: "ប៉ារ៉ាម៉ែត្រកសិដ្ឋាន",
                 feedIntake: "ចំណីប្រចាំថ្ងៃ",
                 feedIntakeHint: "(គីឡូក្រាមសម្រាប់ហ្វូង)",
@@ -1188,10 +889,10 @@
                 concentrationPowder: "កំហាប់",
                 concentrationLiquid: "កំហាប់",
                 warningTitle: "⚠️ ការរំលឹកសំខាន់ៗ",
-                warningTextPowderMedicine: "• អនុវត្តតាមវេជ្ជបញ្ជាសត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផល<br>• គោរពរយៈពេលផ្អាកថ្នាំ<br>• ប្រើចំនួនមាន់រស់បច្ចុប្បន្ន<br>• ម្សៅថ្នាំវាស់ជា mg/g<br>• ទឹកសូលុយស្យុងសម្រាប់ ៤ ម៉ោង",
-                warningTextPowderVitamin: "• អនុវត្តតាមវេជ្ជបញ្ជាសត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផល<br>• គោរពរយៈពេលផ្អាកថ្នាំ<br>• វីតាមីនម្សៅផ្អែកលើការប្រើទឹក<br>• វាស់ជា mg/g<br>• ទឹកសូលុយស្យុងសម្រាប់ ៤ ម៉ោង",
-                warningTextLiquidMedicine: "• អនុវត្តតាមវេជ្ជបញ្ជាសត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផល<br>• គោរពរយៈពេលផ្អាកថ្នាំ<br>• ថ្នាំទឹកវាស់ជា mL/លីត្រទឹក<br>• ទឹកសូលុយស្យុងសម្រាប់ ៤ ម៉ោង",
-                warningTextLiquidVitamin: "• អនុវត្តតាមវេជ្ជបញ្ជាសត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផល<br>• គោរពរយៈពេលផ្អាកថ្នាំ<br>• វីតាមីនទឹកផ្អែកលើការប្រើទឹក<br>• វាស់ជា mL/L<br>• ទឹកសូលុយស្យុងសម្រាប់ ៤ ម៉ោង",
+                warningTextPowderMedicine: "• អនុវត្តតាមវេជ្ជបញ្ជាសត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផល<br>• គោរពរយៈពេលផ្អាកថ្នាំ<br>• ប្រើចំនួនមាន់រស់បច្ចុប្បន្ន<br>• ទឹកសូលុយស្យុងសម្រាប់ ៤ ម៉ោង",
+                warningTextPowderVitamin: "• អនុវត្តតាមវេជ្ជបញ្ជាសត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផល<br>• គោរពរយៈពេលផ្អាកថ្នាំ<br>• កម្រិតវីតាមីនផ្អែកលើទឹក ៤ ម៉ោង<br>• ទឹកសូលុយស្យុងសម្រាប់ ៤ ម៉ោង",
+                warningTextLiquidMedicine: "• អនុវត្តតាមវេជ្ជបញ្ជាសត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផល<br>• គោរពរយៈពេលផ្អាកថ្នាំ<br>• ប្រើចំនួនមាន់រស់បច្ចុប្បន្ន<br>• ទឹកសូលុយស្យុងសម្រាប់ ៤ ម៉ោង",
+                warningTextLiquidVitamin: "• អនុវត្តតាមវេជ្ជបញ្ជាសត្វវេជ្ជបណ្ឌិត<br>• ពិនិត្យស្លាកផលិតផល<br>• គោរពរយៈពេលផ្អាកថ្នាំ<br>• កម្រិតវីតាមីនផ្អែកលើទឹក ៤ ម៉ោង<br>• ទឹកសូលុយស្យុងសម្រាប់ ៤ ម៉ោង",
                 alertFill: "សូមបំពេញគ្រប់ប្រអប់",
                 alertPositive: "តម្លៃត្រូវតែធំជាង ០"
             }
@@ -1200,18 +901,27 @@
         let currentLang = localStorage.getItem('lang') || 'km';
         let currentMedType = localStorage.getItem('medType') || 'powder';
         let currentProductType = localStorage.getItem('productType') || 'medicine';
+        let currentDoseRateOption = localStorage.getItem('doseRateOption') || 'drinkingWater';
         let isProductTypeChanging = false;
+        let isDoseRateOptionChanging = false;
 
-        function getDoseKey(suffix) {
-            return `doseRate${suffix}${currentMedType.charAt(0).toUpperCase() + currentMedType.slice(1)}${currentProductType.charAt(0).toUpperCase() + currentProductType.slice(1)}`;
+        function getDoseRateHintKey() {
+            const med = currentMedType;
+            const prod = currentProductType;
+            if (prod === 'vitamin') {
+                return `doseRateHint${med.charAt(0).toUpperCase() + med.slice(1)}Vitamin`;
+            } else {
+                const optSuffix = currentDoseRateOption === 'drinkingWater' ? 'Water' : 'BW';
+                return `doseRateHint${med.charAt(0).toUpperCase() + med.slice(1)}Medicine${optSuffix}`;
+            }
         }
 
         function shouldShowFlockSection() {
-            return currentMedType === 'powder' && currentProductType === 'medicine';
+            return currentProductType === 'medicine' && currentDoseRateOption === 'bodyWeight';
         }
 
-        function shouldShowStrengthField() {
-            return currentMedType === 'powder' && currentProductType === 'medicine';
+        function shouldShowDoseRateOption() {
+            return currentProductType === 'medicine';
         }
 
         function setMedType(type) {
@@ -1221,6 +931,7 @@
                 resetAllInputs();
                 document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.type === type));
             }
+            updateDoseOptionUnits();
             updateVisibility();
             updateDynamicLabels();
         }
@@ -1232,13 +943,43 @@
             currentProductType = type;
             localStorage.setItem('productType', type);
             resetFormFieldsOnly();
+            updateDoseOptionUnits();
             updateVisibility();
             updateDynamicLabels();
             isProductTypeChanging = false;
         }
 
+        function setDoseRateOption(option) {
+            if (isDoseRateOptionChanging) return;
+            if (option === currentDoseRateOption) return;
+            isDoseRateOptionChanging = true;
+            currentDoseRateOption = option;
+            localStorage.setItem('doseRateOption', option);
+
+            document.querySelectorAll('.dose-option').forEach(el => {
+                el.classList.toggle('active', el.dataset.option === option);
+            });
+
+            resetFormFieldsOnly();
+            updateDoseOptionUnits();
+            updateVisibility();
+            updateDynamicLabels();
+
+            isDoseRateOptionChanging = false;
+        }
+
+        function updateDoseOptionUnits() {
+            if (currentMedType === 'powder') {
+                drinkingWaterUnit.textContent = 'g/L';
+                bodyWeightUnit.textContent = 'g/kg';
+            } else {
+                drinkingWaterUnit.textContent = 'mL/L';
+                bodyWeightUnit.textContent = 'mL/kg';
+            }
+        }
+
         function resetAllInputs() {
-            ['birdCount','bodyWeight','doseRate','productStrength','feedIntake'].forEach(id => {
+            ['birdCount','bodyWeight','doseRate','feedIntake'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = '';
             });
@@ -1246,13 +987,20 @@
             document.getElementById('mixerPercent').value = DEFAULT_MIXER_PERCENT;
             document.getElementById('productType').value = 'medicine';
             currentProductType = 'medicine';
+            currentDoseRateOption = 'drinkingWater';
             localStorage.setItem('productType', 'medicine');
+            localStorage.setItem('doseRateOption', 'drinkingWater');
+
+            document.querySelectorAll('.dose-option').forEach(el => {
+                el.classList.toggle('active', el.dataset.option === 'drinkingWater');
+            });
+
             clearResults();
             if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
         }
 
         function resetFormFieldsOnly() {
-            ['birdCount','bodyWeight','doseRate','productStrength','feedIntake'].forEach(id => {
+            ['birdCount','bodyWeight','doseRate','feedIntake'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = '';
             });
@@ -1273,27 +1021,20 @@
         function updateVisibility() {
             requestAnimationFrame(() => {
                 document.getElementById('flockSection').classList.toggle('hidden', !shouldShowFlockSection());
-                document.getElementById('strengthGroup').classList.toggle('hidden', !shouldShowStrengthField());
+                document.getElementById('doseRateOptionGroup').classList.toggle('hidden', !shouldShowDoseRateOption());
             });
         }
 
         function updateDynamicLabels() {
             const t = translations[currentLang];
-            const doseHintKey = getDoseKey('Hint');
+            const doseHintKey = getDoseRateHintKey();
             const doseHint = document.getElementById('doseRateHint');
             if (doseHint && t[doseHintKey]) {
                 doseHint.textContent = t[doseHintKey];
                 doseHint.setAttribute('data-i18n', doseHintKey);
             }
-            const dosePhKey = getDoseKey('Ph');
             const doseInput = document.getElementById('doseRate');
-            if (doseInput && t[dosePhKey]) doseInput.placeholder = t[dosePhKey];
-
-            const strengthHint = document.getElementById('strengthHint');
-            if (strengthHint) {
-                strengthHint.textContent = t.strengthHintPowder;
-                strengthHint.setAttribute('data-i18n', 'strengthHintPowder');
-            }
+            if (doseInput && t.doseRatePh) doseInput.placeholder = t.doseRatePh;
 
             document.getElementById('productAmountLabel').textContent = currentMedType === 'liquid' ? t.productAmountLiquid : t.productAmountPowder;
             document.getElementById('concentrationLabel').textContent = currentMedType === 'liquid' ? t.concentrationLiquid : t.concentrationPowder;
@@ -1312,11 +1053,10 @@
             document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
 
             const dynamicKeys = [
-                'doseRateHintPowderMedicine','doseRateHintPowderVitamin',
-                'doseRateHintLiquidMedicine','doseRateHintLiquidVitamin',
-                'doseRatePhPowderMedicine','doseRatePhPowderVitamin',
-                'doseRatePhLiquidMedicine','doseRatePhLiquidVitamin',
-                'strengthHintPowder',
+                'doseRateHintPowderMedicineWater','doseRateHintPowderMedicineBW',
+                'doseRateHintPowderVitamin',
+                'doseRateHintLiquidMedicineWater','doseRateHintLiquidMedicineBW',
+                'doseRateHintLiquidVitamin',
                 'productAmountPowder','productAmountLiquid',
                 'concentrationPowder','concentrationLiquid',
                 'warningTextPowderMedicine','warningTextPowderVitamin',
@@ -1331,11 +1071,12 @@
 
             document.querySelectorAll('[data-placeholder-i18n]').forEach(el => {
                 const key = el.getAttribute('data-placeholder-i18n');
-                if (['doseRatePhPowderMedicine','doseRatePhPowderVitamin','doseRatePhLiquidMedicine','doseRatePhLiquidVitamin'].includes(key)) return;
+                if (key === 'doseRatePh') return;
                 if (translations[lang][key]) el.placeholder = translations[lang][key];
             });
 
             document.documentElement.lang = lang === 'km' ? 'km' : 'en';
+            updateDoseOptionUnits();
             updateDynamicLabels();
         }
 
@@ -1355,61 +1096,56 @@
             const lightHours = parseFloat(document.getElementById('lightHours').value);
             const mixerPercent = parseFloat(document.getElementById('mixerPercent').value);
 
-            let birds, bw, strength;
+            let birds, bw;
             if (shouldShowFlockSection()) {
                 birds = parseFloat(document.getElementById('birdCount').value);
                 bw = parseFloat(document.getElementById('bodyWeight').value);
             }
-            if (shouldShowStrengthField()) {
-                strength = parseFloat(document.getElementById('productStrength').value);
-            }
 
             if (shouldShowFlockSection()) {
-                if (!birds || !bw || !dose || !strength || !feedIntake || !lightHours || !mixerPercent) { alert(t('alertFill')); return; }
-                if (birds <= 0 || bw <= 0 || dose <= 0 || strength <= 0 || feedIntake <= 0 || lightHours <= 0 || mixerPercent <= 0) { alert(t('alertPositive')); return; }
+                if (!birds || !bw || !dose || !feedIntake || !lightHours || !mixerPercent) { alert(t('alertFill')); return; }
+                if (birds <= 0 || bw <= 0 || dose <= 0 || feedIntake <= 0 || lightHours <= 0 || mixerPercent <= 0) { alert(t('alertPositive')); return; }
             } else {
                 if (!dose || !feedIntake || !lightHours || !mixerPercent) { alert(t('alertFill')); return; }
                 if (dose <= 0 || feedIntake <= 0 || lightHours <= 0 || mixerPercent <= 0) { alert(t('alertPositive')); return; }
             }
 
-            const waterDay = feedIntake * 2;
-            const waterHour = waterDay / lightHours;
+            const totalWater = feedIntake * 2;
+            const waterPerHour = totalWater / lightHours;
+            const solutionWater = waterPerHour * 4 * (mixerPercent / 100);
 
-            let productAmount, productUnit, concentration, solutionWater, totalDose;
+            let productAmount, productUnit, concentration;
 
-            if (currentMedType === 'powder' && currentProductType === 'medicine') {
-                totalDose = birds * bw * dose;
-                productAmount = totalDose / (strength / 100);
-                if (productAmount >= 1000) { productAmount /= 1000; productUnit = 'g'; } else { productUnit = 'mg'; }
-                solutionWater = waterHour * (mixerPercent / 100) * 4;
-                concentration = totalDose / solutionWater;
-                setUnit('concentration', 'mg/L');
-            } else if (currentMedType === 'powder' && currentProductType === 'vitamin') {
-                totalDose = waterHour * 4 * dose;
-                productAmount = totalDose;
-                if (productAmount >= 1000) { productAmount /= 1000; productUnit = 'g'; } else { productUnit = 'mg'; }
-                solutionWater = waterHour * (mixerPercent / 100) * 4;
-                concentration = totalDose / solutionWater;
-                setUnit('concentration', 'mg/L');
-            } else if (currentMedType === 'liquid' && currentProductType === 'medicine') {
-                const dailyWaterConsumption = feedIntake * 2;
-                productAmount = dailyWaterConsumption * dose;
-                solutionWater = waterHour * (mixerPercent / 100) * 4;
-                concentration = dose;
-                productUnit = 'mL';
-                setUnit('concentration', 'mL/L');
+            if (currentProductType === 'medicine') {
+                if (currentDoseRateOption === 'drinkingWater') {
+                    productAmount = dose * totalWater;
+                    productUnit = currentMedType === 'powder' ? 'g' : 'mL';
+                    concentration = dose;
+                } else {
+                    const totalBodyWeight = birds * bw;
+                    productAmount = dose * totalBodyWeight;
+                    productUnit = currentMedType === 'powder' ? 'g' : 'mL';
+                    concentration = dose;
+                }
             } else {
-                totalDose = waterHour * 4 * dose;
-                productAmount = totalDose;
-                if (productAmount >= 1000) { productAmount /= 1000; productUnit = 'L'; } else { productUnit = 'mL'; }
-                solutionWater = waterHour * (mixerPercent / 100) * 4;
-                concentration = totalDose / solutionWater;
-                setUnit('concentration', 'mL/L');
+                productAmount = dose * waterPerHour * 4;
+                productUnit = currentMedType === 'powder' ? 'g' : 'mL';
+                concentration = dose;
             }
+
+            if (productAmount >= 1000 && productUnit === 'g') {
+                productAmount = productAmount / 1000;
+                productUnit = 'kg';
+            } else if (productAmount >= 1000 && productUnit === 'mL') {
+                productAmount = productAmount / 1000;
+                productUnit = 'L';
+            }
+
+            const unitLabel = currentMedType === 'liquid' ? 'mL/L' : 'g/L';
 
             document.getElementById('productAmount').innerHTML = formatNumber(productAmount) + '<span class="result-unit"> ' + productUnit + '</span>';
             document.getElementById('solutionWater').innerHTML = formatNumber(solutionWater) + '<span class="result-unit"> L</span>';
-            document.getElementById('concentration').innerHTML = formatNumber(concentration) + '<span class="result-unit"> ' + (currentMedType === 'liquid' ? 'mL/L' : 'mg/L') + '</span>';
+            document.getElementById('concentration').innerHTML = formatNumber(concentration) + '<span class="result-unit"> ' + unitLabel + '</span>';
 
             const resultsEl = document.getElementById('results');
             resultsEl.classList.add('show');
@@ -1426,12 +1162,6 @@
 
             setTimeout(() => resultsEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
             if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-        }
-
-        function setUnit(id, unit) {
-            const el = document.getElementById(id);
-            const current = el.querySelector('.result-unit');
-            if (current) current.textContent = ' ' + unit;
         }
 
         function formatNumber(num) {
@@ -1451,8 +1181,15 @@
         setLanguage(currentLang);
         currentMedType = localStorage.getItem('medType') || 'powder';
         currentProductType = localStorage.getItem('productType') || 'medicine';
+        currentDoseRateOption = localStorage.getItem('doseRateOption') || 'drinkingWater';
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.type === currentMedType));
         document.getElementById('productType').value = currentProductType;
+
+        document.querySelectorAll('.dose-option').forEach(el => {
+            el.classList.toggle('active', el.dataset.option === currentDoseRateOption);
+        });
+
+        updateDoseOptionUnits();
         updateVisibility();
         updateDynamicLabels();
     </script>
